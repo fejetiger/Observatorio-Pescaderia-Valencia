@@ -14,3 +14,10 @@ fecha,fase,hora_inicio,hora_fin,tiempo_interrupcion_min,tiempo_delta_min,tiempo_
 2026-11-13,Pruebas,10:30,11:25,5,55,50,Validación de aislamiento en Cuarentena, verificación de aserciones de Pandera y auditoría de nulos en Plata,data/cuarentena/registros_invalidos.csv
 2026-11-13,Codificacion,11:30,12:40,5,70,65,Construcción del notebook documentado docs/E1/limpieza.ipynb y actualización del workflow CI/CD,.github/workflows/extractor.yml
 2026-11-13,Post-Mortem,14:00,15:20,5,80,75,Elaboración de la relatoría técnica docs/relatoria-E1.md y consolidación de la ficha técnica docs/E1/ENTREGA.md,docs/E1/ENTREGA.md
+2026-11-20,Planificacion,09:00,10:05,5,65,60,Planificación de la etapa E2: definición de la fuente geoespacial de la red pesquera y linaje criptográfico,docs/E2/ENTREGA.md
+2026-11-20,Analisis,10:30,11:40,5,70,65,Levantamiento de coordenadas geográficas de los 7 nodos pesqueros y polígono de alerta de Manzanillo,src/fuente_geoespacial.py
+2026-11-21,Diseno,09:30,11:00,10,90,80,Diseño del grafo de procedencia de datos (W3C PROV / OpenLineage) y arquitectura de chunk hashing SHA-256,docs/relatoria-E2.md
+2026-11-21,Codificacion,11:30,13:15,10,105,95,Implementación de src/fuente_geoespacial.py, exportación GeoJSON y generación de mapas Folium HTML y PNG,src/fuente_geoespacial.py
+2026-11-23,Codificacion,08:30,10:05,10,95,85,Desarrollo del motor de linaje src/linaje_e2.py y enriquecimiento con metadatos de trazabilidad en Capa Oro,src/linaje_e2.py
+2026-11-23,Pruebas,10:30,11:30,5,60,55,Validación de integridad de hashes criptográficos, pruebas de visualización cartográfica y workflow CI/CD,data/oro/linaje_registros.csv
+2026-11-23,Post-Mortem,14:00,15:40,10,100,90,Redacción de la declaración ética docs/etica-datos.md, relatoría docs/relatoria-E2.md y ficha docs/E2/ENTREGA.md,docs/etica-datos.md

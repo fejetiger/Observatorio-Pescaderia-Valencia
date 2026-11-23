@@ -1,0 +1,107 @@
+{
+    "pipeline_name": "observatorio_valencia_lineage_graph",
+    "version": "2.0.0",
+    "entrega": "E2 - Fuente Especializada, Ética y Linaje de Datos",
+    "timestamp_utc": "2026-11-23T18:28:35Z",
+    "entorno_ejecucion": {
+        "plataforma": "GitHub Actions / Local Data Lab",
+        "python_version": "3.14.7",
+        "arquitectura": "Medallion (Bronce -> Cuarentena/Plata -> Oro)"
+    },
+    "datasets": {
+        "capa_bronce": {
+            "ruta": "data/bronce/precios_clima_historico_36p.csv",
+            "tipo": "Raw Inmutable",
+            "sha256": "e4e29a1c358b0d23f6ebc43d9dd03863b33bb77b39dec391181bb27420a32110",
+            "total_filas": 108,
+            "fuentes_proveedoras": [
+                "SNIIM (Secretaría de Economía)",
+                "Open-Meteo Historical & Marine Weather API"
+            ]
+        },
+        "capa_cuarentena": {
+            "ruta": "data/cuarentena/registros_invalidos.csv",
+            "tipo": "Quality Quarantine",
+            "criterio_filtro": "Pandera Schema Error Handler",
+            "accion": "Aislamiento activo con motivo_rechazo documentado"
+        },
+        "capa_plata": {
+            "ruta": "data/plata/datos_limpios.csv",
+            "tipo": "Curated / Clean",
+            "sha256": "009f56e2cd302283ec68d18213af6521363762114f1dec9e3de2de9793c4d1d6",
+            "total_filas": 108,
+            "transformaciones": [
+                "Normalización ISO 8601 YYYY-MM-DD",
+                "Validación Pandera 0.20+",
+                "Imputación MCAR (Interpolación) y MAR (Mediana Estacional)",
+                "IQR Estratificado por (Producto, Temporada)",
+                "Winsorización selectiva de ruido",
+                "Escalamiento MinMax [0, 1] y Z-Score (media=0, std=1)",
+                "Jerarquías conceptuales de escasez y nivel de precio"
+            ]
+        },
+        "capa_oro": {
+            "ruta": "data/oro/dataset_analitico.csv",
+            "tipo": "Analytical Aggregated",
+            "total_filas": 27,
+            "granularidad": "Mensual por Producto Foco",
+            "metricas_clave": [
+                "precio_promedio_kg",
+                "coeficiente_variacion_precio_pct",
+                "volumen_total_kg",
+                "dias_totales_cierre_puerto",
+                "indice_vulnerabilidad_climatica",
+                "riesgo_abasto_proyectado"
+            ]
+        },
+        "capa_geoespacial": {
+            "ruta_csv": "data/plata/nodos_logisticos_colima.csv",
+            "ruta_geojson": "data/plata/nodos_logisticos_colima.geojson",
+            "crs": "EPSG:4326 (WGS84)",
+            "total_nodos": 7,
+            "cobertura": "Colima, Manzanillo, Tecomán, Armería y Zapopan"
+        }
+    },
+    "grafo_aristas": [
+        {
+            "origen": "SNIIM_API",
+            "destino": "capa_bronce",
+            "operacion": "EXTRACT_AND_SIMULATE"
+        },
+        {
+            "origen": "OpenMeteo_API",
+            "destino": "capa_bronce",
+            "operacion": "EXTRACT_AND_SIMULATE"
+        },
+        {
+            "origen": "capa_bronce",
+            "destino": "puerta_calidad_pandera",
+            "operacion": "VALIDATE_SCHEMA"
+        },
+        {
+            "origen": "puerta_calidad_pandera",
+            "destino": "capa_cuarentena",
+            "condicion": "CHECK_FAILED"
+        },
+        {
+            "origen": "puerta_calidad_pandera",
+            "destino": "capa_plata",
+            "condicion": "CHECK_PASSED"
+        },
+        {
+            "origen": "capa_plata",
+            "destino": "capa_oro",
+            "operacion": "STATISTICAL_PREPROCESS_AND_AGGREGATE"
+        },
+        {
+            "origen": "capa_plata",
+            "destino": "capa_geoespacial",
+            "operacion": "GEOSPATIAL_ENRICHMENT"
+        }
+    ],
+    "metricas_calidad_resumen": {
+        "total_registros_oro_trazados": 27,
+        "cobertura_linaje_pct": 100.0,
+        "integridad_hashes": "VERIFICADA"
+    }
+}

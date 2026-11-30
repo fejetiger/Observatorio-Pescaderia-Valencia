@@ -240,53 +240,73 @@ def inyectar_casos_control_calidad(df: pd.DataFrame) -> pd.DataFrame:
 
 def ejecutar_puerta_calidad(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """
-    Aplica las reglas de validación fila por fila. Los registros que violen el
-    contrato se segregan a Cuarentena con la documentación exacta del motivo
-    de rechazo. Los aprobados son validados formalmente con Pandera.
+    Aplica las reglas de validación de forma VECTORIZADA sobre Pandas/NumPy.
+    Identifica de inmediato los índices anómalos sin sobrecosto de iteración
+    fila por fila (evitando df.iterrows()). Los registros que violen el contrato
+    se segregan a Cuarentena con la documentación exacta del motivo de rechazo.
+    Los aprobados son validados formalmente con Pandera.
     """
-    logger.info("Ejecutando Puerta de Calidad Automática...")
+    logger.info("Ejecutando Puerta de Calidad Automática Vectorizada (Optimización E3)...")
+    
+    # 1. Regla: Producto Autorizado
+    cond_prod = ~df["producto_foco"].isin(PRODUCTOS_AUTORIZADOS)
+    
+    # 2. Regla: Precios estrictamente positivos
+    cond_pmin = df["precio_minimo_kg"].isna() | (df["precio_minimo_kg"] <= 0)
+    cond_pfreq = df["precio_frecuente_kg"].isna() | (df["precio_frecuente_kg"] <= 0)
+    cond_pmax = df["precio_maximo_kg"].isna() | (df["precio_maximo_kg"] <= 0)
+    cond_precios_positivos = cond_pmin | cond_pfreq | cond_pmax
+    
+    # 3. Regla: Consistencia lógica de precios (min <= frecuente <= max)
+    cond_inconsistencia_precios = (
+        ~cond_precios_positivos &
+        ~((df["precio_minimo_kg"] <= df["precio_frecuente_kg"] + 0.05) &
+          (df["precio_frecuente_kg"] <= df["precio_maximo_kg"] + 0.05))
+    )
+    
+    # 4. Regla: Rangos físicos meteorológicos
+    cond_viento = df["velocidad_viento_kmh"].isna() | ~df["velocidad_viento_kmh"].between(0.0, 250.0)
+    cond_precip = df["precipitacion_acumulada_mm"].isna() | (df["precipitacion_acumulada_mm"] < 0)
+    cond_oleaje = df["altura_oleaje_m"].isna() | ~df["altura_oleaje_m"].between(0.0, 15.0)
+    cond_meteo = cond_viento | cond_precip | cond_oleaje
+    
+    # 5. Regla: Alerta Meteorológica válida
+    cond_alerta = ~df["alerta_meteorologica"].astype(str).str.upper().isin(ALERTAS_VALIDAS)
+    
+    # Máscara global de registros inválidos
+    mask_invalido = cond_prod | cond_precios_positivos | cond_inconsistencia_precios | cond_meteo | cond_alerta
+    indices_rechazo = df[mask_invalido].index.tolist()
+    
+    # Construcción detallada de motivos de rechazo únicamente para los registros aislados
     motivos_rechazo: List[str] = []
-    indices_rechazo: List[int] = []
-
-    for idx, row in df.iterrows():
-        fallas = []
-
-        # Regla 1: Producto Autorizado
-        if row["producto_foco"] not in PRODUCTOS_AUTORIZADOS:
-            fallas.append(f"Producto no autorizado: '{row['producto_foco']}'")
-
-        # Regla 2: Precios estrictamente positivos
-        if pd.isna(row["precio_minimo_kg"]) or row["precio_minimo_kg"] <= 0:
-            fallas.append(f"precio_minimo_kg inválido ({row['precio_minimo_kg']})")
-        if pd.isna(row["precio_frecuente_kg"]) or row["precio_frecuente_kg"] <= 0:
-            fallas.append(f"precio_frecuente_kg inválido ({row['precio_frecuente_kg']})")
-        if pd.isna(row["precio_maximo_kg"]) or row["precio_maximo_kg"] <= 0:
-            fallas.append(f"precio_maximo_kg inválido ({row['precio_maximo_kg']})")
-
-        # Regla 3: Consistencia lógica de precios (min <= frecuente <= max)
-        if not (pd.isna(row["precio_minimo_kg"]) or pd.isna(row["precio_frecuente_kg"]) or pd.isna(row["precio_maximo_kg"])):
-            if not (row["precio_minimo_kg"] <= row["precio_frecuente_kg"] + 0.05 <= row["precio_maximo_kg"] + 0.10):
-                fallas.append(
-                    f"Inconsistencia lógica de precios: min({row['precio_minimo_kg']}) <= freq({row['precio_frecuente_kg']}) <= max({row['precio_maximo_kg']})"
-                )
-
-        # Regla 4: Rangos físicos meteorológicos
-        if pd.isna(row["velocidad_viento_kmh"]) or not (0.0 <= row["velocidad_viento_kmh"] <= 250.0):
-            fallas.append(f"velocidad_viento_kmh fuera de rango físico: {row['velocidad_viento_kmh']}")
-        if pd.isna(row["precipitacion_acumulada_mm"]) or row["precipitacion_acumulada_mm"] < 0:
-            fallas.append(f"precipitacion_acumulada_mm negativa: {row['precipitacion_acumulada_mm']}")
-        if pd.isna(row["altura_oleaje_m"]) or not (0.0 <= row["altura_oleaje_m"] <= 15.0):
-            fallas.append(f"altura_oleaje_m fuera de rango: {row['altura_oleaje_m']}")
-
-        # Regla 5: Alerta Meteorológica
-        if str(row["alerta_meteorologica"]).upper() not in ALERTAS_VALIDAS:
-            fallas.append(f"alerta_meteorologica desconocida: '{row['alerta_meteorologica']}'")
-
-        if fallas:
-            indices_rechazo.append(idx)
+    if indices_rechazo:
+        df_invalidos = df.loc[indices_rechazo]
+        for row in df_invalidos.itertuples():
+            fallas = []
+            if getattr(row, "producto_foco") not in PRODUCTOS_AUTORIZADOS:
+                fallas.append(f"Producto no autorizado: '{getattr(row, 'producto_foco')}'")
+            if pd.isna(getattr(row, "precio_minimo_kg")) or getattr(row, "precio_minimo_kg") <= 0:
+                fallas.append(f"precio_minimo_kg inválido ({getattr(row, 'precio_minimo_kg')})")
+            if pd.isna(getattr(row, "precio_frecuente_kg")) or getattr(row, "precio_frecuente_kg") <= 0:
+                fallas.append(f"precio_frecuente_kg inválido ({getattr(row, 'precio_frecuente_kg')})")
+            if pd.isna(getattr(row, "precio_maximo_kg")) or getattr(row, "precio_maximo_kg") <= 0:
+                fallas.append(f"precio_maximo_kg inválido ({getattr(row, 'precio_maximo_kg')})")
+            if not (pd.isna(getattr(row, "precio_minimo_kg")) or pd.isna(getattr(row, "precio_frecuente_kg")) or pd.isna(getattr(row, "precio_maximo_kg"))):
+                if not (getattr(row, "precio_minimo_kg") <= getattr(row, "precio_frecuente_kg") + 0.05 <= getattr(row, "precio_maximo_kg") + 0.10):
+                    fallas.append(
+                        f"Inconsistencia lógica de precios: min({getattr(row, 'precio_minimo_kg')}) <= freq({getattr(row, 'precio_frecuente_kg')}) <= max({getattr(row, 'precio_maximo_kg')})"
+                    )
+            if pd.isna(getattr(row, "velocidad_viento_kmh")) or not (0.0 <= getattr(row, "velocidad_viento_kmh") <= 250.0):
+                fallas.append(f"velocidad_viento_kmh fuera de rango físico: {getattr(row, 'velocidad_viento_kmh')}")
+            if pd.isna(getattr(row, "precipitacion_acumulada_mm")) or getattr(row, "precipitacion_acumulada_mm") < 0:
+                fallas.append(f"precipitacion_acumulada_mm negativa: {getattr(row, 'precipitacion_acumulada_mm')}")
+            if pd.isna(getattr(row, "altura_oleaje_m")) or not (0.0 <= getattr(row, "altura_oleaje_m") <= 15.0):
+                fallas.append(f"altura_oleaje_m fuera de rango: {getattr(row, 'altura_oleaje_m')}")
+            if str(getattr(row, "alerta_meteorologica")).upper() not in ALERTAS_VALIDAS:
+                fallas.append(f"alerta_meteorologica desconocida: '{getattr(row, 'alerta_meteorologica')}'")
             motivos_rechazo.append("; ".join(fallas))
 
-    # Segregación
+    # Segregación optimizada
     df_cuarentena = df.loc[indices_rechazo].copy()
     df_cuarentena["motivo_rechazo"] = motivos_rechazo
     df_cuarentena["timestamp_cuarentena_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -400,48 +420,57 @@ def preprocesamiento_estadistico_plata(df: pd.DataFrame) -> pd.DataFrame:
     )
 
     # -------------------------------------------------------------------------
-    # 4.4 DISCRETIZACIÓN Y JERARQUÍAS CONCEPTUALES
+    # 4.4 DISCRETIZACIÓN Y JERARQUÍAS CONCEPTUALES (OPTIMIZACIÓN VECTORIZADA E3)
     # -------------------------------------------------------------------------
-    # A) Jerarquía Conceptual de Temporada
-    def etiquetar_temporada_conceptual(temp_str: str) -> str:
-        if temp_str == "TEMPORADA_ALTA_CUARESMA":
-            return "ALTA_CUARESMA"
-        elif temp_str == "TEMPORADA_HURACANES_LLUVIAS":
-            return "BAJA_LLUVIAS"
-        else:
-            return "REGULAR"
+    # A) Jerarquía Conceptual de Temporada Vectorizada
+    map_temporada = {
+        "TEMPORADA_ALTA_CUARESMA": "ALTA_CUARESMA",
+        "TEMPORADA_HURACANES_LLUVIAS": "BAJA_LLUVIAS"
+    }
+    df_plata["temporada_conceptual"] = df_plata["temporada"].map(map_temporada).fillna("REGULAR").astype(str)
 
-    df_plata["temporada_conceptual"] = df_plata["temporada"].apply(etiquetar_temporada_conceptual)
+    # B) Discretización de Nivel de Escasez / Riesgo Operativo con np.select
+    cond_escasez_critico = (df_plata["dias_cierre_puerto"] >= 3) | (df_plata["alerta_meteorologica"] == "ROJA")
+    cond_escasez_medio = (df_plata["dias_cierre_puerto"] >= 1) | (df_plata["alerta_meteorologica"].isin(["AMARILLA", "NARANJA"]))
+    df_plata["nivel_escasez"] = np.select(
+        [cond_escasez_critico, cond_escasez_medio],
+        ["CRITICO", "MEDIO"],
+        default="BAJO"
+    )
 
-    # B) Discretización de Nivel de Escasez / Riesgo Operativo
-    def categorizar_escasez(row) -> str:
-        if row["dias_cierre_puerto"] >= 3 or row["alerta_meteorologica"] == "ROJA":
-            return "CRITICO"
-        elif row["dias_cierre_puerto"] >= 1 or row["alerta_meteorologica"] in ["AMARILLA", "NARANJA"]:
-            return "MEDIO"
-        else:
-            return "BAJO"
-
-    df_plata["nivel_escasez"] = df_plata.apply(categorizar_escasez, axis=1)
-
-    # C) Discretización de Nivel de Precio por Terciles Específicos por Especie
-    def categorizar_nivel_precio(df_in: pd.DataFrame) -> pd.Series:
-        niveles = pd.Series(index=df_in.index, dtype=str)
-        for prod in PRODUCTOS_AUTORIZADOS:
-            mask = df_in["producto_foco"] == prod
-            if mask.any():
-                precios = df_in.loc[mask, "precio_frecuente_kg"]
-                t1, t2 = precios.quantile(0.33), precios.quantile(0.66)
-                niveles.loc[mask & (precios <= t1)] = "PRECIO_ACCESIBLE"
-                niveles.loc[mask & (precios > t1) & (precios <= t2)] = "PRECIO_MODERADO"
-                niveles.loc[mask & (precios > t2)] = "PRECIO_ELEVADO"
-        return niveles
-
-    df_plata["nivel_precio_relativo"] = categorizar_nivel_precio(df_plata)
+    # C) Discretización de Nivel de Precio por Terciles Específicos por Especie (Vectorizado)
+    niveles_precio = pd.Series("PRECIO_MODERADO", index=df_plata.index, dtype=str)
+    for prod in PRODUCTOS_AUTORIZADOS:
+        mask_prod = df_plata["producto_foco"] == prod
+        if mask_prod.any():
+            precios_prod = df_plata.loc[mask_prod, "precio_frecuente_kg"]
+            t1 = float(np.quantile(precios_prod.dropna(), 0.33))
+            t2 = float(np.quantile(precios_prod.dropna(), 0.66))
+            niveles_precio.loc[mask_prod & (precios_prod <= t1)] = "PRECIO_ACCESIBLE"
+            niveles_precio.loc[mask_prod & (precios_prod > t1) & (precios_prod <= t2)] = "PRECIO_MODERADO"
+            niveles_precio.loc[mask_prod & (precios_prod > t2)] = "PRECIO_ELEVADO"
+    df_plata["nivel_precio_relativo"] = niveles_precio
 
     # Metadato de versión de Capa Plata
     df_plata["version_capa_plata"] = "1.0.0"
     df_plata["timestamp_plata_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Downcasting de memoria para tipos numéricos (Optimización E3)
+    cols_float32 = [
+        "precio_minimo_kg", "precio_maximo_kg", "precio_frecuente_kg",
+        "disponibilidad_volumen_kg", "precipitacion_acumulada_mm",
+        "velocidad_viento_kmh", "rafagas_max_kmh", "altura_oleaje_m",
+        "precio_frecuente_minmax", "precipitacion_minmax", "volumen_minmax",
+        "precio_frecuente_zscore", "viento_zscore"
+    ]
+    for c in cols_float32:
+        if c in df_plata.columns:
+            df_plata[c] = df_plata[c].astype(np.float32)
+
+    cols_int16 = ["periodo_id", "mes", "semana_del_anio", "dias_cierre_puerto"]
+    for c in cols_int16:
+        if c in df_plata.columns:
+            df_plata[c] = df_plata[c].astype(np.int16)
 
     logger.info(f"Capa Plata completada exitosamente: {len(df_plata)} registros listos para análisis.")
     return df_plata
@@ -491,16 +520,14 @@ def construir_capa_oro(df_plata: pd.DataFrame) -> pd.DataFrame:
         (df_oro["precipitacion_acumulada_mensual_mm"] / 50.0), 2
     ).clip(0.0, 10.0)
 
-    # 3. Clasificación de Riesgo de Abasto para Pescadería Valencia
-    def categorizar_riesgo_abasto(row) -> str:
-        if row["dias_totales_cierre_puerto"] >= 5 or row["semanas_escasez_critica"] >= 2:
-            return "RIESGO_ALTO_DESABASTO"
-        elif row["dias_totales_cierre_puerto"] >= 2 or row["alertas_severas_count"] >= 1:
-            return "RIESGO_MODERADO"
-        else:
-            return "RIESGO_ESTABLE"
-
-    df_oro["riesgo_abasto_proyectado"] = df_oro.apply(categorizar_riesgo_abasto, axis=1)
+    # 3. Clasificación de Riesgo de Abasto para Pescadería Valencia (Vectorizado E3)
+    cond_riesgo_alto = (df_oro["dias_totales_cierre_puerto"] >= 5) | (df_oro["semanas_escasez_critica"] >= 2)
+    cond_riesgo_mod = (df_oro["dias_totales_cierre_puerto"] >= 2) | (df_oro["alertas_severas_count"] >= 1)
+    df_oro["riesgo_abasto_proyectado"] = np.select(
+        [cond_riesgo_alto, cond_riesgo_mod],
+        ["RIESGO_ALTO_DESABASTO", "RIESGO_MODERADO"],
+        default="RIESGO_ESTABLE"
+    )
 
     df_oro["version_capa_oro"] = "1.0.0"
     df_oro["timestamp_oro_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -547,11 +574,11 @@ def guardar_artefactos(
         },
         "detalles_cuarentena": [
             {
-                "periodo_id": int(r["periodo_id"]),
-                "producto": str(r["producto_foco"]),
-                "motivo_rechazo": str(r["motivo_rechazo"])
+                "periodo_id": int(r.periodo_id),
+                "producto": str(r.producto_foco),
+                "motivo_rechazo": str(r.motivo_rechazo)
             }
-            for _, r in df_cuarentena.iterrows()
+            for r in df_cuarentena.itertuples()
         ],
         "estadisticas_plata": {
             "precio_minimo_observado": float(df_plata["precio_frecuente_kg"].min()),

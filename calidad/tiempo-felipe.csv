@@ -21,3 +21,9 @@ fecha,fase,hora_inicio,hora_fin,tiempo_interrupcion_min,tiempo_delta_min,tiempo_
 2026-11-23,Codificacion,08:30,10:05,10,95,85,Desarrollo del motor de linaje src/linaje_e2.py y enriquecimiento con metadatos de trazabilidad en Capa Oro,src/linaje_e2.py
 2026-11-23,Pruebas,10:30,11:30,5,60,55,Validación de integridad de hashes criptográficos, pruebas de visualización cartográfica y workflow CI/CD,data/oro/linaje_registros.csv
 2026-11-23,Post-Mortem,14:00,15:40,10,100,90,Redacción de la declaración ética docs/etica-datos.md, relatoría docs/relatoria-E2.md y ficha docs/E2/ENTREGA.md,docs/etica-datos.md
+2026-11-28,Planificacion,09:00,09:50,5,50,45,Perfilado inicial del pipeline E2 (time.perf_counter y tracemalloc) y diagnóstico de cuellos de botella,src/benchmark_e3.py
+2026-11-28,Diseno,10:00,11:10,5,70,65,Diseño de vectorización en Puerta de Calidad, downcasting de dtypes y pre-agrupación O(1) para linaje,src/pipeline_plata_oro.py
+2026-11-29,Codificacion,09:30,11:20,10,110,100,Implementación de optimizaciones en pipeline_plata_oro.py, linaje_e2.py, fuente_geoespacial.py y creación de benchmark_e3.py,src/benchmark_e3.py
+2026-11-29,Codificacion,11:40,12:30,5,50,45,Curaduría del dataset publicado y redacción de licencia abierta CC BY 4.0 en data/publicado/,data/publicado/observatorio_pescaderia_valencia_oro.csv
+2026-11-30,Pruebas,15:00,16:00,5,60,55,Ejecución de benchmark cuantitativo Antes vs. Después, validación de métricas E3 y verificación CI/CD,data/oro/metricas_optimizacion_e3.csv
+2026-11-30,Post-Mortem,16:05,17:15,5,70,65,Elaboración de Datasheet for Datasets (docs/E3/datasheet.md), relatoría E3 y ficha docs/E3/ENTREGA.md,docs/E3/datasheet.md

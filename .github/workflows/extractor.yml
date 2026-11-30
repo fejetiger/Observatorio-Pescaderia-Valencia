@@ -1,4 +1,4 @@
-name: Trusted Data Lab - Pipeline Completo E2 (Medallion, Geoespacial y Linaje)
+name: Trusted Data Lab - Pipeline Completo E3 (Medallion, Geoespacial, Linaje y Benchmark)
 
 on:
   schedule:
@@ -11,8 +11,8 @@ permissions:
   contents: write
 
 jobs:
-  run-pipeline-e2:
-    name: Pipeline E2 (Bronce -> Plata/Cuarentena -> Oro -> Geoespacial -> Linaje)
+  run-pipeline-e3:
+    name: Pipeline E3 Optimizado (Bronce -> Plata/Cuarentena -> Oro -> Linaje -> Publicado)
     runs-on: ubuntu-latest
 
     steps:
@@ -36,7 +36,7 @@ jobs:
         run: |
           python src/extractor_bronce.py
 
-      - name: 2. Ejecutar Pipeline de Calidad y Limpieza (Plata y Oro Base)
+      - name: 2. Ejecutar Pipeline Optimizado de Calidad y Limpieza (Plata y Oro Base)
         run: |
           python src/pipeline_plata_oro.py
 
@@ -44,27 +44,36 @@ jobs:
         run: |
           python src/fuente_geoespacial.py
 
-      - name: 4. Ejecutar Motor de Linaje y Trazabilidad de Extremo a Extremo
+      - name: 4. Ejecutar Motor de Linaje y Trazabilidad O(1)
         run: |
           python src/linaje_e2.py
 
-      - name: 5. Auditoría Formal de Calidad, Integridad y Linaje
+      - name: 5. Ejecutar Benchmark Cuantitativo E3 y Publicar Dataset Curado
         run: |
-          echo "=== AUDITORÍA CAPAS DE DATOS Y LINAJE ==="
-          ls -lh data/bronce/ data/cuarentena/ data/plata/ data/oro/
-          echo "=== AUDITORÍA ARTEFACTOS GEOESPACIALES ==="
-          ls -lh docs/E2/
+          python src/benchmark_e3.py
+          mkdir -p data/publicado
+          cp data/oro/dataset_analitico.csv data/publicado/observatorio_pescaderia_valencia_oro.csv
+
+      - name: 6. Auditoría Formal de Calidad, Linaje, Benchmark y Dataset Publicado
+        run: |
+          echo "=== AUDITORÍA CAPAS DE DATOS Y PUBLICACIÓN ==="
+          ls -lh data/bronce/ data/cuarentena/ data/plata/ data/oro/ data/publicado/
           python -c "
-          import pandas as pd, json
+          import pandas as pd, json, os
           df_plata = pd.read_csv('data/plata/datos_limpios.csv')
           df_oro = pd.read_csv('data/oro/dataset_analitico.csv')
-          df_cuarentena = pd.read_csv('data/cuarentena/registros_invalidos.csv')
+          df_pub = pd.read_csv('data/publicado/observatorio_pescaderia_valencia_oro.csv')
+          df_metricas = pd.read_csv('data/oro/metricas_optimizacion_e3.csv')
           df_nodos = pd.read_csv('data/plata/nodos_logisticos_colima.csv')
           df_linaje = pd.read_csv('data/oro/linaje_registros.csv')
 
           assert len(df_plata) >= 36, 'Falla: Capa Plata debe contener al menos 36 periodos'
           assert len(df_oro) > 0, 'Falla: Capa Oro analítica vacía'
-          assert 'linaje_id' in df_oro.columns, 'Falla: Capa Oro no contiene linaje_id'
+          assert len(df_pub) == len(df_oro), 'Falla: Dataset publicado no coincide con Capa Oro'
+          assert 'linaje_id' in df_pub.columns, 'Falla: Dataset publicado no contiene linaje_id'
+          assert df_pub.isna().sum().sum() == 0, 'Falla: Dataset publicado contiene valores nulos'
+          assert os.path.exists('data/publicado/LICENSE'), 'Falla: Falta archivo LICENSE CC BY 4.0'
+          assert len(df_metricas) >= 5, 'Falla: Métricas de benchmark E3 incompletas'
           assert len(df_nodos) == 7, 'Falla: Nodos geoespaciales incompletos'
           assert len(df_linaje) == len(df_oro), 'Falla: Discrepancia entre registros Oro y Linaje'
 
@@ -72,10 +81,10 @@ jobs:
               grafo = json.load(f)
           assert grafo['metricas_calidad_resumen']['cobertura_linaje_pct'] == 100.0
 
-          print(f'Auditoría E2 exitosa: {len(df_oro)} registros Oro trazados, {len(df_nodos)} nodos geoespaciales validados.')
+          print(f'Auditoría E3 exitosa: {len(df_pub)} registros publicados, 0 nulos, 100% linaje y métricas E3 validadas.')
           "
 
-      - name: 6. Persistir Artefactos en el Repositorio (Git Auto-Commit)
+      - name: 7. Persistir Artefactos en el Repositorio (Git Auto-Commit)
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
@@ -83,6 +92,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No se detectaron modificaciones en los datos ni en la cartografía."
           else
-            git commit -m "chore(pipeline-e2): actualización automática de datos, cartografía y linaje [skip ci]"
+            git commit -m "chore(pipeline-e3): actualización automática de datos, benchmark y dataset publicado [skip ci]"
             git push origin main || git push
           fi

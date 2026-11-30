@@ -83,19 +83,27 @@ def rastrear_linaje_extremo_a_extremo() -> Tuple[pd.DataFrame, pd.DataFrame, Dic
     hash_global_plata = calcular_hash_archivo(PATH_PLATA_CSV)
     timestamp_auditoria = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    # Optimización E3: Índice O(1) de posiciones sin duplicar DataFrames en memoria
+    bronce_idx_map = df_bronce.groupby(["mes", "producto_foco"], sort=False).indices
+    plata_idx_map = df_plata.groupby(["mes", "producto_foco"], sort=False).indices
+
     registros_linaje: List[Dict[str, Any]] = []
     oro_hashes: List[str] = []
     oro_periodos_fuente: List[str] = []
     oro_fechas_ingesta: List[str] = []
     oro_ids_linaje: List[str] = []
 
-    for idx, row_oro in df_oro.iterrows():
-        mes_val = int(row_oro["mes"])
-        prod_val = str(row_oro["producto_foco"])
+    for row_oro in df_oro.itertuples():
+        idx = row_oro.Index
+        mes_val = int(row_oro.mes)
+        prod_val = str(row_oro.producto_foco)
+        key = (mes_val, prod_val)
 
-        # Identificar registros fuente en Capa Bronce y Capa Plata
-        subset_bronce = df_bronce[(df_bronce["mes"] == mes_val) & (df_bronce["producto_foco"] == prod_val)]
-        subset_plata = df_plata[(df_plata["mes"] == mes_val) & (df_plata["producto_foco"] == prod_val)]
+        # Búsqueda O(1) por índice iloc sin escaneos lineales ni copias de grupos
+        b_indices = bronce_idx_map.get(key, [])
+        p_indices = plata_idx_map.get(key, [])
+        subset_bronce = df_bronce.iloc[b_indices] if len(b_indices) > 0 else df_bronce.iloc[0:0]
+        subset_plata = df_plata.iloc[p_indices] if len(p_indices) > 0 else df_plata.iloc[0:0]
 
         periodos_ids = sorted(subset_bronce["periodo_id"].unique().tolist())
         str_periodos = ",".join(map(str, periodos_ids))

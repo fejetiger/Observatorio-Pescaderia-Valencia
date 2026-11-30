@@ -70,6 +70,21 @@ def formula_haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> flo
     return round(radio_tierra_km * c, 2)
 
 
+def haversine_vectorizado(lats: np.ndarray, lons: np.ndarray, lat_ref: float, lon_ref: float) -> np.ndarray:
+    """Calcula vectorialmente las distancias ortodrómicas en km usando NumPy (Optimización E3)."""
+    radio_tierra_km = 6371.0
+    lat1_rad = np.radians(lats)
+    lon1_rad = np.radians(lons)
+    lat2_rad = np.radians(lat_ref)
+    lon2_rad = np.radians(lon_ref)
+
+    dlat = lat2_rad - lat1_rad
+    dlon = lon2_rad - lon1_rad
+    a = np.sin(dlat / 2.0) ** 2 + np.cos(lat1_rad) * np.cos(lat2_rad) * (np.sin(dlon / 2.0) ** 2)
+    c = 2.0 * np.arcsin(np.sqrt(a))
+    return np.round(radio_tierra_km * c, 2)
+
+
 def construir_catalogo_nodos_logisticos() -> List[Dict[str, Any]]:
     """
     Construye el inventario geoespacial especializado de la cadena de valor
@@ -177,11 +192,14 @@ def construir_catalogo_nodos_logisticos() -> List[Dict[str, Any]]:
         }
     ]
 
-    # Cálculo de métricas geodésicas hacia la matriz de Pescadería Valencia
-    for n in nodos:
-        dist_km = formula_haversine(n["latitud"], n["longitud"], LAT_VALENCIA, LON_VALENCIA)
+    # Cálculo vectorizado de métricas geodésicas hacia la matriz de Pescadería Valencia (Optimización E3)
+    lats = np.array([n["latitud"] for n in nodos], dtype=np.float64)
+    lons = np.array([n["longitud"] for n in nodos], dtype=np.float64)
+    distancias = haversine_vectorizado(lats, lons, LAT_VALENCIA, LON_VALENCIA)
+
+    for idx, n in enumerate(nodos):
+        dist_km = float(distancias[idx])
         n["distancia_km_valencia"] = dist_km
-        # Estimación de tiempo de flete en camión refrigerado (velocidad promedio 65 km/h en carretera / 35 km/h en sierra)
         factor_velocidad = 45.0 if "Zapopan" in n["nombre"] or "Manzanillo" in n["nombre"] else 55.0
         n["tiempo_traslado_horas"] = round(dist_km / factor_velocidad, 2)
         n["riesgo_merma_cadena_frio"] = "ALTO" if dist_km > 100 else ("MEDIO" if dist_km > 50 else "BAJO")
@@ -442,6 +460,7 @@ def generar_mapa_estatico_png(
     plt.tight_layout()
     fig.savefig(ruta_salida, dpi=300, bbox_inches="tight")
     plt.close(fig)
+    plt.close("all")
     logger.info(f"Mapa estático PNG guardado satisfactoriamente ({os.path.getsize(ruta_salida)} bytes)")
 
 

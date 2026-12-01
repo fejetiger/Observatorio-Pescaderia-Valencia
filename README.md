@@ -5,6 +5,8 @@
 [![Entrega E1](https://img.shields.io/badge/Entrega-E1%20(Completado)-brightgreen.svg)](docs/E1/ENTREGA.md)
 [![Entrega E2](https://img.shields.io/badge/Entrega-E2%20(Completado)-brightgreen.svg)](docs/E2/ENTREGA.md)
 [![Entrega E3](https://img.shields.io/badge/Entrega-E3%20(Completado)-brightgreen.svg)](docs/E3/ENTREGA.md)
+[![Entrega E4](https://img.shields.io/badge/Entrega-E4%20(Demo%20Day%20%26%20Final)-gold.svg)](docs/E4/ENTREGA.md)
+[![Reporte PDF](https://img.shields.io/badge/Reporte%20Final-PDF-red.svg)](docs/reporte-final.pdf)
 [![Licencia: CC BY 4.0](https://img.shields.io/badge/Licencia-CC%20BY%204.0-lightgrey.svg)](data/publicado/LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](#)
 
@@ -108,3 +110,16 @@ python src/benchmark_e3.py
 - **[Entrega E1 - Capa Plata y Puerta de Calidad](docs/E1/ENTREGA.md)** | **[Relatoría E1](docs/relatoria-E1.md)** | **[Notebook E1](docs/E1/limpieza.ipynb)**
 - **[Entrega E2 - Geoespacial, Ética y Linaje](docs/E2/ENTREGA.md)** | **[Relatoría E2](docs/relatoria-E2.md)** | **[Declaración Ética](docs/etica-datos.md)** | **[Mapa Interactivo](docs/E2/mapa_observatorio.html)**
 - **[Entrega E3 - Capa Oro, Optimización y Dataset Publicado](docs/E3/ENTREGA.md)** | **[Relatoría E3](docs/relatoria-E3.md)** | **[Datasheet for Datasets](docs/E3/datasheet.md)** | **[Dataset Publicado](data/publicado/observatorio_pescaderia_valencia_oro.csv)**
+- **[Entrega Final E4 - Demo Day, Pitch y Reporte Ejecutivo](docs/E4/ENTREGA.md)** | **[Reporte Final PDF](docs/reporte-final.pdf)** | **[Guion Pitch 7 min](docs/E4/pitch_demo_day.md)**
+
+---
+
+## 🎤 Entrega Final E4: Demo en Vivo y Reporte Técnico Ejecutivo
+
+- **Reporte Técnico Ejecutivo Completo (PDF):** [docs/reporte-final.pdf](docs/reporte-final.pdf)
+- **Guion de Pitch (7 min) + 10 Preguntas de Jurado:** [docs/E4/pitch_demo_day.md](docs/E4/pitch_demo_day.md)
+
+### Ejecutar Demo en Vivo (Demo Day < 5 segundos)
+```bash
+python src/demo_en_vivo.py
+```

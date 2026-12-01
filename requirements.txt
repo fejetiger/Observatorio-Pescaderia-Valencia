@@ -10,3 +10,5 @@ geopandas>=1.0.0
 shapely>=2.0.0
 folium>=0.15.0
 matplotlib>=3.8.0
+fpdf2>=2.7.0
+reportlab>=4.0.0

@@ -1,0 +1,13 @@
+especie,semana_horizonte,fecha_proyectada,modelo_ganador,precio_pronosticado_kg,ic_95_inferior_kg,ic_95_superior_kg
+Mojarra Fresca Entera,1,2026-02-09,Holt (Tendencia Lineal),77.64,71.42,83.86
+Mojarra Fresca Entera,2,2026-02-16,Holt (Tendencia Lineal),77.61,68.82,86.41
+Mojarra Fresca Entera,3,2026-02-23,Holt (Tendencia Lineal),77.58,66.81,88.35
+Mojarra Fresca Entera,4,2026-03-02,Holt (Tendencia Lineal),77.56,65.12,89.99
+Huachinango del Pacífico,1,2026-02-09,Holt (Tendencia Lineal),167.99,127.8,208.18
+Huachinango del Pacífico,2,2026-02-16,Holt (Tendencia Lineal),168.09,111.26,224.92
+Huachinango del Pacífico,3,2026-02-23,Holt (Tendencia Lineal),168.18,98.58,237.79
+Huachinango del Pacífico,4,2026-03-02,Holt (Tendencia Lineal),168.28,87.91,248.66
+Filete de Pez Vela,1,2026-02-09,SES (Suavizamiento Simple),126.71,101.84,151.57
+Filete de Pez Vela,2,2026-02-16,SES (Suavizamiento Simple),126.71,91.54,161.87
+Filete de Pez Vela,3,2026-02-23,SES (Suavizamiento Simple),126.71,83.64,169.78
+Filete de Pez Vela,4,2026-03-02,SES (Suavizamiento Simple),126.71,76.97,176.44

@@ -209,9 +209,9 @@ def generar_pdf():
     # --- SECCIÓN 3: RESULTADOS CONSOLIDADOS E0-E3 ---
     story.append(Paragraph("3. Resultados Consolidados de E0 a E3", st["H1"]))
     story.append(Paragraph(
-        "• <b>E1 (Calidad y Estadística):</b> Rango limpio de precios entre $74.38 y $241.14 MXN/kg (media $128.52 MXN/kg), 0 nulos remanentes, imputación MCAR/MAR e IQR estratificado.<br/>"
-        "• <b>E2 (Geoespacial, Ética y Linaje):</b> 7 nodos conectados por 6 rutas logísticas hacia Colima, 100% de trazabilidad SHA-256 en <i>grafo_linaje_e2.json</i> y política Cero PII.<br/>"
-        "• <b>E3 (Optimización Medida y Publicación):</b> Dataset final publicado bajo CC BY 4.0 con Datasheet estándar (Gebru et al.).",
+        "• <b>E1 (Calidad y Estadística U3):</b> Rango limpio $74.38–$241.14 MXN/kg (0 nulos). Series de tiempo: Holt ganó en Mojarra (MAPE=1.50%) y Huachinango (MAPE=1.13%), SES en Pez Vela (MAPE=3.37%), con Ljung-Box p > 0.36 y correlación precio–oleaje r=0.733 en especies silvestres.<br/>"
+        "• <b>E2 (Geoespacial, Linaje y Diseño Factorial U4):</b> 7 nodos logísticos, 100% trazabilidad SHA-256. Experimento 2³ (24 corridas, R²=90.35%, Levene p=0.561) validó Parquet (p<0.0001) e IQR_Estratificado en ANOVA 3×3; diseño fraccionado 2^(4-1) (I=ABCD) ahorró 50% de corridas.<br/>"
+        "• <b>E3 (Optimización, Publicación y Multivariado U5):</b> Dataset publicado bajo CC BY 4.0. PCA (PC1+PC2 = 88.82% varianza) y MANOVA (Lambda de Wilks=0.0075, F=55.53, p<0.0001) confirman separación significativa de perfiles entre las 3 especies. Tablero interactivo en <i>tablero/app.py</i>.",
         st["Body"]
     ))
 

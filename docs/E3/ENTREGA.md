@@ -73,3 +73,13 @@ git commit -m "feat(e3): optimización del pipeline, benchmark, datasheet y data
 git tag -a e3 -m "Entrega E3: Capa Oro, Optimización y Dataset Publicado"
 git push origin main --tags
 ```
+
+---
+
+## 5. Análisis Estadístico Complementario (Unidad 5 — PCA y MANOVA)
+
+Se ejecutó el análisis multivariado sobre 7 variables de Capa Oro en [`src/multivariado_e3.py`](../../src/multivariado_e3.py) y [`laboratorio/03_multivariado_pca_manova_e3.ipynb`](../../laboratorio/03_multivariado_pca_manova_e3.ipynb):
+
+- **Normalidad Multivariada y Outliers:** Prueba de Henze-Zirkler + Q-Q Plot de distancias de Mahalanobis² ([`qq_mahalanobis.png`](qq_mahalanobis.png)).
+- **PCA Estandarizado:** Los primeros dos componentes explican el **`88.82%`** de la varianza acumulada (`PC1 = 64.38%`, *Índice de Estrés Climático y Volatilidad de Abasto*; `PC2 = 24.44%`, *Índice de Segmento de Precio vs. Volumen Acuícola*). Ver [`pca_biplot.png`](pca_biplot.png) y [`data/oro/pca_proyecciones_e3.csv`](../../data/oro/pca_proyecciones_e3.csv).
+- **MANOVA (Mojarra vs. Huachinango vs. Pez Vela):** Diferencias multivariadas altamente significativas en los 4 estadísticos (`Lambda de Wilks = 0.0075, F = 55.53, p < 0.0001`; `Pillai = 1.606, p < 0.0001`; `Hotelling-Lawley = 50.80, p < 0.0001`; `Roy = 49.13, p < 0.0001`), controlando el error Tipo I familiar frente a múltiples ANOVAs univariados.

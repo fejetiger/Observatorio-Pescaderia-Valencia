@@ -123,3 +123,16 @@ python src/benchmark_e3.py
 ```bash
 python src/demo_en_vivo.py
 ```
+
+---
+
+## 📊 Laboratorio Estadístico (U3–U5) y Tablero Público Streamlit
+
+- **Unidad 3 — Series de Tiempo y Pronósticos:** [`laboratorio/01_series_tiempo_e1.ipynb`](laboratorio/01_series_tiempo_e1.ipynb) | [`src/modelos_series_tiempo.py`](src/modelos_series_tiempo.py)
+- **Unidad 4 — Diseño de Experimentos Factorial:** [`laboratorio/02_experimento_factorial_e2.ipynb`](laboratorio/02_experimento_factorial_e2.ipynb) | [`src/experimento_factorial.py`](src/experimento_factorial.py)
+- **Unidad 5 — Análisis Multivariado (PCA & MANOVA):** [`laboratorio/03_multivariado_pca_manova_e3.ipynb`](laboratorio/03_multivariado_pca_manova_e3.ipynb) | [`src/multivariado_e3.py`](src/multivariado_e3.py)
+
+### Levantar el Tablero Interactivo en Streamlit
+```bash
+python -m streamlit run tablero/app.py
+```

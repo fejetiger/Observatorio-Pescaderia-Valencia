@@ -1,0 +1,190 @@
+{
+    "vector_medias": {
+        "precio_promedio_kg": 128.228,
+        "precio_volatilidad_std": 5.783,
+        "volumen_total_kg": 3159.689,
+        "precipitacion_acumulada_mensual_mm": 119.069,
+        "viento_promedio_kmh": 25.0,
+        "altura_oleaje_promedio_m": 1.498,
+        "coeficiente_variacion_precio_pct": 3.975
+    },
+    "matriz_correlaciones": {
+        "precio_promedio_kg": {
+            "precio_promedio_kg": 1.0,
+            "precio_volatilidad_std": 0.583,
+            "volumen_total_kg": -0.681,
+            "precipitacion_acumulada_mensual_mm": 0.208,
+            "viento_promedio_kmh": 0.198,
+            "altura_oleaje_promedio_m": 0.203,
+            "coeficiente_variacion_precio_pct": 0.44
+        },
+        "precio_volatilidad_std": {
+            "precio_promedio_kg": 0.583,
+            "precio_volatilidad_std": 1.0,
+            "volumen_total_kg": -0.268,
+            "precipitacion_acumulada_mensual_mm": 0.697,
+            "viento_promedio_kmh": 0.72,
+            "altura_oleaje_promedio_m": 0.678,
+            "coeficiente_variacion_precio_pct": 0.969
+        },
+        "volumen_total_kg": {
+            "precio_promedio_kg": -0.681,
+            "precio_volatilidad_std": -0.268,
+            "volumen_total_kg": 1.0,
+            "precipitacion_acumulada_mensual_mm": -0.012,
+            "viento_promedio_kmh": 0.057,
+            "altura_oleaje_promedio_m": -0.031,
+            "coeficiente_variacion_precio_pct": -0.151
+        },
+        "precipitacion_acumulada_mensual_mm": {
+            "precio_promedio_kg": 0.208,
+            "precio_volatilidad_std": 0.697,
+            "volumen_total_kg": -0.012,
+            "precipitacion_acumulada_mensual_mm": 1.0,
+            "viento_promedio_kmh": 0.982,
+            "altura_oleaje_promedio_m": 0.977,
+            "coeficiente_variacion_precio_pct": 0.766
+        },
+        "viento_promedio_kmh": {
+            "precio_promedio_kg": 0.198,
+            "precio_volatilidad_std": 0.72,
+            "volumen_total_kg": 0.057,
+            "precipitacion_acumulada_mensual_mm": 0.982,
+            "viento_promedio_kmh": 1.0,
+            "altura_oleaje_promedio_m": 0.966,
+            "coeficiente_variacion_precio_pct": 0.804
+        },
+        "altura_oleaje_promedio_m": {
+            "precio_promedio_kg": 0.203,
+            "precio_volatilidad_std": 0.678,
+            "volumen_total_kg": -0.031,
+            "precipitacion_acumulada_mensual_mm": 0.977,
+            "viento_promedio_kmh": 0.966,
+            "altura_oleaje_promedio_m": 1.0,
+            "coeficiente_variacion_precio_pct": 0.749
+        },
+        "coeficiente_variacion_precio_pct": {
+            "precio_promedio_kg": 0.44,
+            "precio_volatilidad_std": 0.969,
+            "volumen_total_kg": -0.151,
+            "precipitacion_acumulada_mensual_mm": 0.766,
+            "viento_promedio_kmh": 0.804,
+            "altura_oleaje_promedio_m": 0.749,
+            "coeficiente_variacion_precio_pct": 1.0
+        }
+    },
+    "normalidad_multivariada": {
+        "henze_zirkler_stat": 1.0823,
+        "henze_zirkler_pvalue": 3e-05,
+        "es_normal_multivariada": false,
+        "umbral_mahalanobis_975": 16.01,
+        "outliers_multivariados_count": 2,
+        "outliers_indices": [
+            15,
+            16
+        ]
+    },
+    "pca": {
+        "eigenvalues": [
+            4.6802,
+            1.7763,
+            0.5133,
+            0.2431,
+            0.0286,
+            0.0203,
+            0.0075
+        ],
+        "varianza_explicada_pct": [
+            64.38,
+            24.44,
+            7.06,
+            3.34,
+            0.39,
+            0.28,
+            0.1
+        ],
+        "varianza_acumulada_pct": [
+            64.38,
+            88.82,
+            95.88,
+            99.22,
+            99.62,
+            99.9,
+            100.0
+        ],
+        "nombres_negocio_componentes": {
+            "PC1": "Índice de Estrés Climático y Volatilidad de Abasto (viento, oleaje, lluvia y CV%)",
+            "PC2": "Índice de Segmento de Precio vs. Volumen Acuícola (diferencia Mojarra vs. Huachinango)"
+        },
+        "cargas_factoriales_top3": {
+            "PC1": {
+                "precio_promedio_kg": 0.2192,
+                "precio_volatilidad_std": 0.4252,
+                "volumen_total_kg": -0.0922,
+                "precipitacion_acumulada_mensual_mm": 0.437,
+                "viento_promedio_kmh": 0.4399,
+                "altura_oleaje_promedio_m": 0.4321,
+                "coeficiente_variacion_precio_pct": 0.4376
+            },
+            "PC2": {
+                "precio_promedio_kg": -0.6164,
+                "precio_volatilidad_std": -0.1681,
+                "volumen_total_kg": 0.6685,
+                "precipitacion_acumulada_mensual_mm": 0.2113,
+                "viento_promedio_kmh": 0.2375,
+                "altura_oleaje_promedio_m": 0.2055,
+                "coeficiente_variacion_precio_pct": -0.0397
+            },
+            "PC3": {
+                "precio_promedio_kg": 0.1092,
+                "precio_volatilidad_std": 0.4857,
+                "volumen_total_kg": 0.5278,
+                "precipitacion_acumulada_mensual_mm": -0.3198,
+                "viento_promedio_kmh": -0.1774,
+                "altura_oleaje_promedio_m": -0.3715,
+                "coeficiente_variacion_precio_pct": 0.4492
+            }
+        }
+    },
+    "manova": {
+        "grupos_comparados": [
+            "Mojarra Fresca Entera",
+            "Huachinango del Pacífico",
+            "Filete de Pez Vela"
+        ],
+        "variables_dependientes": [
+            "precio_promedio_kg",
+            "precio_volatilidad_std",
+            "volumen_total_kg",
+            "coeficiente_variacion_precio_pct"
+        ],
+        "estadisticos_multivariados": {
+            "Wilks' lambda": {
+                "valor": 0.0075,
+                "F": 55.53,
+                "p_value": 0.0
+            },
+            "Pillai's trace": {
+                "valor": 1.606,
+                "F": 22.422,
+                "p_value": 0.0
+            },
+            "Hotelling-Lawley trace": {
+                "valor": 50.8009,
+                "F": 130.014,
+                "p_value": 0.0
+            },
+            "Roy's greatest root": {
+                "valor": 49.1272,
+                "F": 270.199,
+                "p_value": 0.0
+            }
+        },
+        "m_de_box": {
+            "chi2": 125.4436,
+            "p_value": 0.0,
+            "matrices_homogeneas": false
+        },
+        "justificacion_vs_anovas_univariados": "MANOVA evalúa simultáneamente las 4 variables de respuesta manteniendo controlada la tasa de error Tipo I familiar (alpha=0.05) y capturando las correlaciones entre precio, volatilidad y volumen. Correr 4 ANOVAs separados inflaría el error Tipo I a 1 - (0.95)^4 = 18.55% e ignoraría la estructura conjunta del mercado pesquero."
+    }
+}

@@ -32,3 +32,7 @@ fecha,fase,hora_inicio,hora_fin,tiempo_interrupcion_min,tiempo_delta_min,tiempo_
 2026-12-01,Codificacion,11:20,12:35,5,75,70,Desarrollo de src/demo_en_vivo.py (<5s) y redacción del guion de 7 min con 10 preguntas en docs/E4/pitch_demo_day.md,src/demo_en_vivo.py
 2026-12-01,Pruebas,12:40,13:20,0,40,40,Ejecución de prueba completa de demo en vivo, verificación visual de reporte-final.pdf y validación de enlaces,docs/reporte-final.pdf
 2026-12-01,Post-Mortem,13:25,14:05,0,40,40,Actualización final de README.md, bitácoras PSP y cierre de repositorio con git tag e4,README.md
+2026-12-01,Codificacion,14:10,15:10,5,60,55,Implementación de modelos de series de tiempo U3 (src/modelos_series_tiempo.py) y notebook 01_series_tiempo_e1.ipynb,laboratorio/01_series_tiempo_e1.ipynb
+2026-12-01,Codificacion,15:15,16:15,5,60,55,Desarrollo del diseño factorial 2^3, ANOVA 3x3 y fraccionado 2^(4-1) en src/experimento_factorial.py,laboratorio/02_experimento_factorial_e2.ipynb
+2026-12-01,Codificacion,16:20,17:10,0,50,50,Implementación de análisis multivariado PCA y MANOVA (src/multivariado_e3.py) y tablero Streamlit (tablero/app.py),tablero/app.py
+2026-12-01,Pruebas,17:15,18:00,0,45,45,Ejecución de los 3 notebooks via nbconvert, verificación de tablero Streamlit, regeneración de reporte-final.pdf y actualización tag e4,docs/reporte-final.pdf

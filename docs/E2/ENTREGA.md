@@ -135,3 +135,15 @@ git tag -a e2 -m "Entrega E2: Trusted Data Lab - Fuente Especializada, Etica y L
 git push origin main
 git push origin e2
 ```
+
+---
+
+## 7. Análisis Estadístico Complementario (Unidad 4 — Diseño de Experimentos Factorial)
+
+Se implementó el diseño experimental completo en [`src/experimento_factorial.py`](../../src/experimento_factorial.py) y [`laboratorio/02_experimento_factorial_e2.ipynb`](../../laboratorio/02_experimento_factorial_e2.ipynb):
+
+- **Diseño Factorial $2^3$ (24 corridas aleatorizadas, 3 bloques):** Factores `A` (1 vs 4 workers, `p=0.00002`), `B` (CSV vs Parquet, `p<0.00001`) y `C` (Básico vs Pandera+SHA-256, `p=0.300`), explicando `R² = 90.35%` de la variabilidad.
+- **Validación de Supuestos y Confirmación:** Levene `p=0.561` (homocedasticidad aprobada), Durbin-Watson `1.439`. Combinación óptima (`1 worker | Parquet | Básico`): predicho `15.54 ms` vs. observado `11.80 ms`.
+- **ANOVA $3 \times 3$ (Especie × Estrategia de Imputación):** Diferencia significativa por especie (`p=0.00007`), siendo `IQR_Estratificado` la estrategia con menor error global de reconstrucción.
+- **Diseño Fraccionado $2^{4-1}$ ($I=ABCD$, Resolución IV):** Reduce de 16 a 8 corridas (`50%` de ahorro) con estructura de alias explícita (`A+BCD`, `AB+CD`, etc.).
+- **Artefactos:** [`data/oro/experimento_2k_resultados.csv`](../../data/oro/experimento_2k_resultados.csv), [`efectos_principales_2k.png`](efectos_principales_2k.png) e [`interaccion_anova.png`](interaccion_anova.png).

@@ -15,6 +15,8 @@
 - **Generador Automatizado de PDF:** [src/generar_reporte_pdf.py](../../src/generar_reporte_pdf.py)
 - **Guion de Pitch (7 min) + 10 Preguntas de Jurado + Plan B:** [docs/E4/pitch_demo_day.md](pitch_demo_day.md)
 - **Script de Demo en Vivo (< 5s):** [src/demo_en_vivo.py](../../src/demo_en_vivo.py)
+- **Tablero Interactivo Streamlit (4 Pestañas):** [tablero/app.py](../../tablero/app.py) (`streamlit run tablero/app.py`)
+- **Laboratorio Estadístico (U3–U5):** [01_series_tiempo_e1.ipynb](../../laboratorio/01_series_tiempo_e1.ipynb), [02_experimento_factorial_e2.ipynb](../../laboratorio/02_experimento_factorial_e2.ipynb) y [03_multivariado_pca_manova_e3.ipynb](../../laboratorio/03_multivariado_pca_manova_e3.ipynb)
 - **Dataset Publicado (CC BY 4.0):** [data/publicado/observatorio_pescaderia_valencia_oro.csv](../../data/publicado/observatorio_pescaderia_valencia_oro.csv)
 
 ---

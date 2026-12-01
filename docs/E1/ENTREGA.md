@@ -160,3 +160,16 @@ git tag -a e1 -m "Entrega E1: Trusted Data Lab - Capa Plata, Limpieza y Puerta d
 git push origin main
 git push origin e1
 ```
+
+---
+
+## 7. Análisis Estadístico Complementario (Unidad 3 — Series de Tiempo y Pronósticos)
+
+Se integró el flujo reproducible de pronósticos en [`src/modelos_series_tiempo.py`](../../src/modelos_series_tiempo.py) y el notebook ejecutado [`laboratorio/01_series_tiempo_e1.ipynb`](../../laboratorio/01_series_tiempo_e1.ipynb):
+
+- **Caracterización y Estacionariedad (ADF):** Mojarra (`p=0.0003, d=0`) y Pez Vela (`p=0.0021, d=0`) son estacionarias en niveles; Huachinango requirió diferenciación `d=1` (`p=0.1489 -> 0.0000`). La correlación cruzada precio–oleaje confirma mayor vulnerabilidad en especies silvestres (`r=0.733` en Huachinango y Pez Vela vs. `r=0.508` en Mojarra acuícola).
+- **Comparativa de 4 Modelos (Test = últimas 6 semanas):**
+  - **Mojarra Fresca Entera:** Ganador `Holt (Tendencia Lineal)` (`MAE=1.169`, `RMSE=1.438`, `MAPE=1.50%`), Ljung-Box `p=0.3638`.
+  - **Huachinango del Pacífico:** Ganador `Holt (Tendencia Lineal)` (`MAE=1.886`, `RMSE=2.239`, `MAPE=1.13%`), Ljung-Box `p=0.6333`.
+  - **Filete de Pez Vela:** Ganador `SES (Suavizamiento Simple)` (`MAE=4.196`, `RMSE=4.353`, `MAPE=3.37%`), Ljung-Box `p=0.5732`.
+- **Artefactos y Gráficas:** [`data/oro/comparativa_modelos_e1.csv`](../../data/oro/comparativa_modelos_e1.csv), [`data/oro/pronosticos_e1.csv`](../../data/oro/pronosticos_e1.csv), [`series_historicas.png`](series_historicas.png), [`acf_pacf_diagnostico.png`](acf_pacf_diagnostico.png) y [`pronosticos_e1.png`](pronosticos_e1.png).

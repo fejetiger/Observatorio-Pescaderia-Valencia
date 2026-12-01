@@ -124,6 +124,12 @@ Resultados reales registrados en `data/oro/metricas_optimizacion_e3.csv` (`time.
 
 El dataset curado (`data/publicado/observatorio_pescaderia_valencia_oro.csv`) está publicado bajo licencia **CC BY 4.0** (`data/publicado/LICENSE`) y documentado en `docs/E3/datasheet.md`.
 
+### 3.4 Hallazgos Estadísticos Avanzados (Unidades 3, 4 y 5)
+1. **Series de Tiempo y Pronósticos (`laboratorio/01_series_tiempo_e1.ipynb`):** Descomposición multiplicativa óptima en las 3 especies; correlación cruzada precio–oleaje de `r=0.733` en Huachinango y Pez Vela vs. `r=0.508` en Mojarra. En conjunto de prueba (6 semanas), **Holt** ganó en Mojarra (`MAPE=1.50%`) y Huachinango (`MAPE=1.13%`), y **SES** en Pez Vela (`MAPE=3.37%`), todos con residuos ruido blanco (`Ljung-Box p > 0.36`).
+2. **Diseño Experimental Factorial (`laboratorio/02_experimento_factorial_e2.ipynb`):** Experimento $2^3$ (24 corridas) demostró significancia de `Parquet` (`p < 0.0001`) y concurrencia (`R² = 90.35%`, Levene `p=0.561`). El ANOVA $3 \times 3$ validó `IQR_Estratificado` como mejor estrategia de imputación, y el fraccionado $2^{4-1}$ ($I=ABCD$) logró un ahorro de **50%** en corridas.
+3. **Análisis Multivariado PCA y MANOVA (`laboratorio/03_multivariado_pca_manova_e3.ipynb`):** `PC1 + PC2` explican **`88.82%`** de la varianza total (*Estrés Climático* `64.38%` + *Segmento Precio-Volumen* `24.44%`). El **MANOVA** confirmó perfiles estadísticamente distintos entre las 3 especies (`Lambda de Wilks = 0.0075, F = 55.53, p < 0.0001`), controlando el error Tipo I familiar.
+4. **Tablero Interactivo (`tablero/app.py`):** Aplicación Streamlit de 4 pestañas integrando Capa Oro, pronósticos a 30 días, ANOVA factorial y mapa PCA/MANOVA.
+
 ---
 
 ## 4. Modelo de Negocio y Sostenibilidad

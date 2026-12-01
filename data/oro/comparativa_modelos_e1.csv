@@ -1,0 +1,13 @@
+especie,modelo,MAE,RMSE,MAPE_pct,AIC,es_ganador
+Mojarra Fresca Entera,SES (Suavizamiento Simple),1.576,1.848,2.04,N/A,False
+Mojarra Fresca Entera,Holt (Tendencia Lineal),1.169,1.438,1.5,N/A,True
+Mojarra Fresca Entera,Holt-Winters (Estacional P=4),1.386,1.618,1.77,N/A,False
+Mojarra Fresca Entera,"ARIMA(1, 0, 0)",1.659,1.861,2.15,160.24,False
+Huachinango del Pacífico,SES (Suavizamiento Simple),1.92,2.326,1.15,N/A,False
+Huachinango del Pacífico,Holt (Tendencia Lineal),1.886,2.239,1.13,N/A,True
+Huachinango del Pacífico,Holt-Winters (Estacional P=4),3.198,3.89,1.91,N/A,False
+Huachinango del Pacífico,"ARIMA(0, 1, 1)",1.999,2.408,1.19,267.42,False
+Filete de Pez Vela,SES (Suavizamiento Simple),4.196,4.353,3.37,N/A,True
+Filete de Pez Vela,Holt (Tendencia Lineal),4.241,4.396,3.42,N/A,False
+Filete de Pez Vela,Holt-Winters (Estacional P=4),5.235,5.763,4.2,N/A,False
+Filete de Pez Vela,"ARIMA(1, 0, 0)",6.783,7.829,5.56,246.5,False

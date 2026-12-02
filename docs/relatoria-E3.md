@@ -29,7 +29,7 @@ Se aplicaron mejoras directas sin romper la compatibilidad con los contratos de 
    - Se descartó crear diccionarios con copias de sub-DataFrames (lo cual incrementaba la RAM) y se utilizó `groupby(["mes", "producto_foco"], sort=False).indices` combinado con `iloc` e `itertuples()`. Esto aceleró la ejecución en **+24.29%** (`0.8502s -> 0.6437s`) reduciendo además la RAM pico en **-3.56%**.
 3. **Vectorización Geodésica y Limpieza de Buffers (`src/fuente_geoespacial.py`):**
    - Se implementó `haversine_vectorizado()` sobre arreglos NumPy para escalabilidad en catálogos futuros y se agregó `plt.close("all")` tras exportar `mapa_observatorio.png`.
-   - *Observación honesta de ingeniería:* En el catálogo actual de apenas 7 nodos (`N = 7`), la vectorización con NumPy introduce un ligero *overhead* de inicialización (`0.0681s -> 0.0902s` en 500 repeticiones), pero garantiza escalamiento sublineal si la red supera los 1,000 nodos logísticos.
+   - *Observación honesta de ingeniería:* En el catálogo actual de apenas 5 nodos (`N = 5`), la vectorización con NumPy introduce un ligero *overhead* de inicialización (`0.0681s -> 0.0902s` en 500 repeticiones), pero garantiza escalamiento sublineal si la red supera los 1,000 nodos logísticos.
 
 ---
 

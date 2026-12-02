@@ -74,7 +74,7 @@ jobs:
           assert df_pub.isna().sum().sum() == 0, 'Falla: Dataset publicado contiene valores nulos'
           assert os.path.exists('data/publicado/LICENSE'), 'Falla: Falta archivo LICENSE CC BY 4.0'
           assert len(df_metricas) >= 5, 'Falla: Métricas de benchmark E3 incompletas'
-          assert len(df_nodos) == 7, 'Falla: Nodos geoespaciales incompletos'
+          assert len(df_nodos) == 5, 'Falla: Nodos geoespaciales incompletos (esperados 5 nodos reales)'
           assert len(df_linaje) == len(df_oro), 'Falla: Discrepancia entre registros Oro y Linaje'
 
           with open('data/oro/grafo_linaje_e2.json') as f:

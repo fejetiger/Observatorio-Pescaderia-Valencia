@@ -28,7 +28,7 @@
 | **1. Reporte Técnico Ejecutivo PDF** | `docs/reporte-final.pdf` y fuente `docs/E4/reporte-final.md` generados con ReportLab | ✅ Completo |
 | **2. Las 3 Preguntas del Cliente** | Respondidas con evidencia real (SNIIM/Open-Meteo, Pandera/IQR/SHA-256, 0 nulos/0 PII/CI-CD) | ✅ Completo |
 | **3. Arquitectura y Reproducibilidad** | Diagrama Medallion, `requirements.txt`, `.github/workflows/extractor.yml` y guía paso a paso | ✅ Completo |
-| **4. Resultados Consolidados E0–E3** | Métricas de E1, 7 nodos E2, tabla comparativa real `metricas_optimizacion_e3.csv` y CC BY 4.0 | ✅ Completo |
+| **4. Resultados Consolidados E0–E3** | Métricas de E1, 5 nodos reales E2 (Marimar, Manzanillo), tabla comparativa real `metricas_optimizacion_e3.csv` y CC BY 4.0 | ✅ Completo |
 | **5. Modelo de Negocio y Costos** | Segmentos B2B, suscripción DaaS y operación `$0 MXN/mes` en infraestructura | ✅ Completo |
 | **6. Guion Pitch 7 min + 10 Q&A** | `docs/E4/pitch_demo_day.md` cronometrado (0:00–7:00), 10 preguntas difíciles y Plan B | ✅ Completo |
 | **7. Demo en Vivo Ejecutable** | `src/demo_en_vivo.py` validado en consola (< 5s) con Cuarentena, SHA-256 y métricas E3 | ✅ Completo |

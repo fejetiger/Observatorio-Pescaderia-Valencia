@@ -2,7 +2,7 @@
     "pipeline_name": "observatorio_valencia_lineage_graph",
     "version": "2.0.0",
     "entrega": "E2 - Fuente Especializada, Ética y Linaje de Datos",
-    "timestamp_utc": "2026-11-30T22:20:23Z",
+    "timestamp_utc": "2026-12-02T21:25:34Z",
     "entorno_ejecucion": {
         "plataforma": "GitHub Actions / Local Data Lab",
         "python_version": "3.14.7",
@@ -12,7 +12,7 @@
         "capa_bronce": {
             "ruta": "data/bronce/precios_clima_historico_36p.csv",
             "tipo": "Raw Inmutable",
-            "sha256": "9cfdc91091fcc976a977d1efd55f3e737286857775309775bd206e920be87c9d",
+            "sha256": "043fe1de4e3685ab8ef91db4cad46bd3ef5fe0d00bfb2532d6d3b5a593910c40",
             "total_filas": 108,
             "fuentes_proveedoras": [
                 "SNIIM (Secretaría de Economía)",
@@ -28,7 +28,7 @@
         "capa_plata": {
             "ruta": "data/plata/datos_limpios.csv",
             "tipo": "Curated / Clean",
-            "sha256": "cd28880ba7eef41a7df632fad5e11069a9f861d88c61d326b756b4b331428eac",
+            "sha256": "4f1a8985e56fce171edd0930ef0f3d8e74be0cb5b6c039d5e5c28011f7e056e1",
             "total_filas": 108,
             "transformaciones": [
                 "Normalización ISO 8601 YYYY-MM-DD",
@@ -58,8 +58,8 @@
             "ruta_csv": "data/plata/nodos_logisticos_colima.csv",
             "ruta_geojson": "data/plata/nodos_logisticos_colima.geojson",
             "crs": "EPSG:4326 (WGS84)",
-            "total_nodos": 7,
-            "cobertura": "Colima, Manzanillo, Tecomán, Armería y Zapopan"
+            "total_nodos": 5,
+            "cobertura": "Manzanillo (Marimar, San Pedrito), Armería (Cuyutlán), Tecomán y Zapopan"
         }
     },
     "grafo_aristas": [

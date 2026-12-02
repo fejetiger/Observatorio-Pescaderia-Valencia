@@ -112,7 +112,7 @@ flowchart TD
 
 ### 4.3 Mitigación del Sesgo de Selección Geográfica
 - **El Problema:** Centrarse únicamente en el Muelle de San Pedrito ignoraría las capturas alternativas de cooperativas de laguna (Cuyutlán) o costa sur (Boca de Pascuales).
-- **La Mitigación:** El módulo `src/fuente_geoespacial.py` incorpora 7 nodos georreferenciados diferenciados, calculando tiempos de flete y factores de vulnerabilidad por ruta para no subrepresentar ninguna zona de abasto.
+- **La Mitigación:** El módulo `src/fuente_geoespacial.py` incorpora 5 nodos georreferenciados reales de la red de abasto hacia **Pescadería Valencia (Matriz Marimar, Av. Elías Zamora Verduzco, Manzanillo)**, cubriendo Muelle San Pedrito, Cooperativa Cuyutlán, Granjas Acuícolas de Armería/Tecomán y Mercado del Mar de Zapopan.
 
 ---
 

@@ -79,7 +79,7 @@ Cada fila del dataset publicado (`observatorio_pescaderia_valencia_oro.csv`) rep
 ### 3.1 Fuentes Primarias y Mecanismos de Captura
 1. **Precios Mayoristas de Pescados y Mariscos:** Sistema Nacional de Información e Integración de Mercados (**SNIIM** — Secretaría de Economía de México), tomando como referencia cotizaciones semanales del corredor comercial Occidente (Mercado del Mar Zapopan / puntos de referencia regional).
 2. **Variables Hidrometeorológicas y Oceanográficas:** **Open-Meteo Historical & Marine Weather API** (datos abiertos bajo licencia CC BY 4.0) geolocalizados sobre el litoral de Manzanillo, Colima (`19.0522° N, -104.3158° W`).
-3. **Contexto Geoespacial y Cierres de Puerto:** Inventario vectorial de 7 nodos logísticos (Muelle San Pedrito, Laguna de Cuyutlán, Granjas Tecomán, Pescadería Valencia, etc.) con referencia a avisos de Capitanía de Puerto (SEMAR).
+3. **Contexto Geoespacial y Cierres de Puerto:** Inventario vectorial de 5 nodos logísticos reales (Pescadería Valencia Matriz Marimar en Av. Elías Zamora Verduzco, Muelle San Pedrito, Cooperativa Cuyutlán, Granjas Armería/Tecomán y Mercado del Mar Zapopan) con referencia a avisos de Capitanía de Puerto (SEMAR).
 
 ### 3.2 Periodo Temporal y Automatización
 - **Cobertura temporal:** Serie calibrada de 36 periodos semanales consecutivos (2025–2026) cubriendo el ciclo completo de lluvias/huracanes y transición hacia temporada regular/Cuaresma.

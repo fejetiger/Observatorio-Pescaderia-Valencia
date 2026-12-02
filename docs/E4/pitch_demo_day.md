@@ -16,7 +16,7 @@
 
 ### [1:00 – 2:15] Pregunta 1: ¿De dónde salen los datos?
 > **Diapositiva 2 — Fuentes Abiertas y Red Geoespacial**
-- **Texto clave:** *"Nuestros datos combinan tres fuentes verificables: primero, cotizaciones semanales mayoristas del **SNIIM** (Secretaría de Economía); segundo, variables climáticas y de oleaje del litoral de Manzanillo vía **Open-Meteo API**; y tercero, una capa geoespacial propia con **7 nodos logísticos** en Colima, Manzanillo, Tecomán, Armería y Zapopan, respetando al 100% los términos de servicio y con **Cero PII**."*
+- **Texto clave:** *"Nuestros datos combinan tres fuentes verificables: primero, cotizaciones semanales mayoristas del **SNIIM** (Secretaría de Economía); segundo, variables climáticas y de oleaje del litoral de Manzanillo vía **Open-Meteo API**; y tercero, una capa geoespacial propia con **5 nodos logísticos reales** centrados en Pescadería Valencia (Av. Elías Zamora Verduzco, Marimar, Manzanillo), muelles de San Pedrito y Cuyutlán, granjas de Armería/Tecomán y el Mercado del Mar de Zapopan, respetando al 100% los términos de servicio y con **Cero PII**."*
 
 ### [2:15 – 3:30] Pregunta 2: ¿Cómo sabemos que es cierto?
 > **Diapositiva 3 — Puerta de Calidad Pandera y Estadística Contextual**

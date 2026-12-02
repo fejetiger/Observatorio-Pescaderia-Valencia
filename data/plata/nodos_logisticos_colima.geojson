@@ -6,17 +6,17 @@
       "type": "Feature",
       "properties": {
         "nodo_id": "NOD-01",
-        "nombre": "Pescader\u00eda Valencia (Matriz)",
+        "nombre": "Pescader\u00eda Valencia (Matriz Marimar)",
         "tipo_nodo": "CENTRO_CONSUMO_VENTA",
-        "categoria": "Comercio Minorista / Almac\u00e9n Fr\u00edo",
-        "municipio": "Colima",
+        "categoria": "Comercio Minorista / Conservaci\u00f3n en Fr\u00edo",
+        "municipio": "Manzanillo (Marimar / Valle de las Garzas)",
         "estado": "Colima",
-        "latitud": 19.2433,
-        "longitud": -103.725,
-        "especie_primaria": "Mojarra / Huachinango / Vela",
+        "latitud": 19.1158,
+        "longitud": -104.3312,
+        "especie_primaria": "Mojarra / Huachinango / Pez Vela",
         "capacidad_frio_ton": 8.5,
         "vulnerabilidad_climatica": "BAJA",
-        "descripcion": "Centro de distribuci\u00f3n, venta directa al mostrador y abastecimiento de restaurantes locales.",
+        "descripcion": "\u00danico punto de venta comercial real en Av. El\u00edas Zamora Verduzco, Marimar, Manzanillo, Colima. Venta directa al mostrador y conservaci\u00f3n en fr\u00edo.",
         "distancia_km_valencia": 0.0,
         "tiempo_traslado_horas": 0.0,
         "riesgo_merma_cadena_frio": "BAJO"
@@ -24,8 +24,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -103.725,
-          19.2433
+          -104.3312,
+          19.1158
         ]
       }
     },
@@ -34,9 +34,9 @@
       "type": "Feature",
       "properties": {
         "nodo_id": "NOD-02",
-        "nombre": "Muelle de San Pedrito (Puerto Manzanillo)",
+        "nombre": "Muelle Pesquero San Pedrito / Centro (Manzanillo)",
         "tipo_nodo": "DESEMBARQUE_PESQUERO",
-        "categoria": "Pesca Ribere\u00f1a y Mediana Altura",
+        "categoria": "Pesca Ribere\u00f1a y Altura",
         "municipio": "Manzanillo",
         "estado": "Colima",
         "latitud": 19.0522,
@@ -44,10 +44,10 @@
         "especie_primaria": "Huachinango del Pac\u00edfico / Pez Vela",
         "capacidad_frio_ton": 15.0,
         "vulnerabilidad_climatica": "ALTA",
-        "descripcion": "Principal punto de desembarque de cooperativas pesqueras ribere\u00f1as. Sujeto a cierres de capitan\u00eda.",
-        "distancia_km_valencia": 65.6,
-        "tiempo_traslado_horas": 1.46,
-        "riesgo_merma_cadena_frio": "MEDIO"
+        "descripcion": "Principal punto de desembarque de Huachinango y Pez Vela (~7.5 km / 15 min hacia Marimar). Sujeto a cierres de Capitan\u00eda de Puerto.",
+        "distancia_km_valencia": 7.25,
+        "tiempo_traslado_horas": 0.25,
+        "riesgo_merma_cadena_frio": "BAJO"
       },
       "geometry": {
         "type": "Point",
@@ -62,9 +62,9 @@
       "type": "Feature",
       "properties": {
         "nodo_id": "NOD-03",
-        "nombre": "Laguna de Cuyutl\u00e1n (Cooperativas de Escama)",
+        "nombre": "Cooperativa Pesquera de Cuyutl\u00e1n (Armer\u00eda)",
         "tipo_nodo": "DESEMBARQUE_PESQUERO",
-        "categoria": "Pesca Estuarina y Ribere\u00f1a",
+        "categoria": "Pesca Ribere\u00f1a y de Estero",
         "municipio": "Armer\u00eda",
         "estado": "Colima",
         "latitud": 18.9667,
@@ -72,10 +72,10 @@
         "especie_primaria": "Mojarra / Lisa / Robalo",
         "capacidad_frio_ton": 4.0,
         "vulnerabilidad_climatica": "MEDIA",
-        "descripcion": "Cooperativas artesanales de laguna costera con capturas de agua salobre y estuario.",
-        "distancia_km_valencia": 55.68,
-        "tiempo_traslado_horas": 1.01,
-        "riesgo_merma_cadena_frio": "MEDIO"
+        "descripcion": "Cooperativa artesanal de pesca ribere\u00f1a y de estero en Cuyutl\u00e1n (~34 km carreteros / 35 min hacia Marimar).",
+        "distancia_km_valencia": 23.95,
+        "tiempo_traslado_horas": 0.58,
+        "riesgo_merma_cadena_frio": "BAJO"
       },
       "geometry": {
         "type": "Point",
@@ -90,26 +90,26 @@
       "type": "Feature",
       "properties": {
         "nodo_id": "NOD-04",
-        "nombre": "Boca de Pascuales (Zona Costera Tecom\u00e1n)",
-        "tipo_nodo": "DESEMBARQUE_PESQUERO",
-        "categoria": "Pesca Ribere\u00f1a en Mar Abierto",
-        "municipio": "Tecom\u00e1n",
+        "nombre": "Granjas Acu\u00edcolas de Armer\u00eda / Tecom\u00e1n",
+        "tipo_nodo": "PRODUCCION_ACUICOLA",
+        "categoria": "Acuicultura Continental Estable",
+        "municipio": "Armer\u00eda / Tecom\u00e1n",
         "estado": "Colima",
-        "latitud": 18.8475,
-        "longitud": -103.9583,
-        "especie_primaria": "Huachinango / Caz\u00f3n / Pargo",
-        "capacidad_frio_ton": 3.5,
-        "vulnerabilidad_climatica": "MUY_ALTA",
-        "descripcion": "Litoral con rompiente de alta energ\u00eda y fuerte afectaci\u00f3n recurrente por fen\u00f3menos de mar de fondo.",
-        "distancia_km_valencia": 50.38,
-        "tiempo_traslado_horas": 0.92,
+        "latitud": 18.92,
+        "longitud": -103.88,
+        "especie_primaria": "Mojarra Tilapia Fresca",
+        "capacidad_frio_ton": 25.0,
+        "vulnerabilidad_climatica": "BAJA",
+        "descripcion": "Producci\u00f3n continental estable de Mojarra (~45\u201355 km / 45\u201355 min hacia Marimar), independiente del oleaje mar\u00edtimo.",
+        "distancia_km_valencia": 52.19,
+        "tiempo_traslado_horas": 0.85,
         "riesgo_merma_cadena_frio": "MEDIO"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -103.9583,
-          18.8475
+          -103.88,
+          18.92
         ]
       }
     },
@@ -118,47 +118,19 @@
       "type": "Feature",
       "properties": {
         "nodo_id": "NOD-05",
-        "nombre": "Granjas Acu\u00edcolas Cuenca Jalisco/Colima",
-        "tipo_nodo": "PRODUCCION_ACUICOLA",
-        "categoria": "Acuicultura de Agua Dulce",
-        "municipio": "Tuxpan / Cuauht\u00e9moc",
-        "estado": "Jalisco / Colima",
-        "latitud": 19.45,
-        "longitud": -103.8,
-        "especie_primaria": "Mojarra Tilapia Fresca",
-        "capacidad_frio_ton": 25.0,
-        "vulnerabilidad_climatica": "BAJA",
-        "descripcion": "Complejo de estanques y granjas de cultivo con producci\u00f3n intensiva continua y precios estables.",
-        "distancia_km_valencia": 24.29,
-        "tiempo_traslado_horas": 0.44,
-        "riesgo_merma_cadena_frio": "BAJO"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -103.8,
-          19.45
-        ]
-      }
-    },
-    {
-      "id": "5",
-      "type": "Feature",
-      "properties": {
-        "nodo_id": "NOD-06",
-        "nombre": "Mercado del Mar de Zapopan",
+        "nombre": "Mercado del Mar de Zapopan (Jalisco)",
         "tipo_nodo": "MAYORISTA_REDISTRIBUCION",
-        "categoria": "Central Mayorista de Mariscos",
+        "categoria": "Central Mayorista Regional (SNIIM)",
         "municipio": "Zapopan",
         "estado": "Jalisco",
         "latitud": 20.7233,
         "longitud": -103.385,
-        "especie_primaria": "Mojarra / Salm\u00f3n / Mariscos Nacionales",
+        "especie_primaria": "Mojarra / Huachinango / Mariscos Nacionales",
         "capacidad_frio_ton": 180.0,
         "vulnerabilidad_climatica": "BAJA",
-        "descripcion": "Principal nodo mayorista y centro de referencia de cotizaciones SNIIM en el occidente mexicano.",
-        "distancia_km_valencia": 168.36,
-        "tiempo_traslado_horas": 3.74,
+        "descripcion": "Nodo mayorista regional de referencia de precios diarios SNIIM (~295 km carreteros / 3.8 hrs hacia Manzanillo).",
+        "distancia_km_valencia": 204.29,
+        "tiempo_traslado_horas": 3.8,
         "riesgo_merma_cadena_frio": "ALTO"
       },
       "geometry": {
@@ -166,34 +138,6 @@
         "coordinates": [
           -103.385,
           20.7233
-        ]
-      }
-    },
-    {
-      "id": "6",
-      "type": "Feature",
-      "properties": {
-        "nodo_id": "NOD-07",
-        "nombre": "Sucursal Enlace Manzanillo (Pescader\u00eda Valencia)",
-        "tipo_nodo": "CENTRO_CONSUMO_VENTA",
-        "categoria": "Bodega de Enlace y Pre-congelado",
-        "municipio": "Manzanillo",
-        "estado": "Colima",
-        "latitud": 19.07,
-        "longitud": -104.31,
-        "especie_primaria": "Huachinango / Vela / Filetes",
-        "capacidad_frio_ton": 6.0,
-        "vulnerabilidad_climatica": "MEDIA",
-        "descripcion": "Instalaci\u00f3n de recepci\u00f3n primaria, eviscerado, empaque con hielo y embarque hacia Colima.",
-        "distancia_km_valencia": 64.4,
-        "tiempo_traslado_horas": 1.43,
-        "riesgo_merma_cadena_frio": "MEDIO"
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -104.31,
-          19.07
         ]
       }
     }

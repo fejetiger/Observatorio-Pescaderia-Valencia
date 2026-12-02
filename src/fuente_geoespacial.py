@@ -53,9 +53,9 @@ PATH_CSV_OUTPUT = DIR_PLATA / "nodos_logisticos_colima.csv"
 PATH_MAPA_HTML = DIR_DOCS_E2 / "mapa_observatorio.html"
 PATH_MAPA_PNG = DIR_DOCS_E2 / "mapa_observatorio.png"
 
-# Coordenada del Cliente (Pescadería Valencia - Matriz Colima)
-LAT_VALENCIA = 19.2433
-LON_VALENCIA = -103.7250
+# Coordenada Real del Cliente (Pescadería Valencia - Matriz Marimar, Av. Elías Zamora Verduzco, Manzanillo, Colima)
+LAT_VALENCIA = 19.1158
+LON_VALENCIA = -104.3312
 
 
 def formula_haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -87,30 +87,30 @@ def haversine_vectorizado(lats: np.ndarray, lons: np.ndarray, lat_ref: float, lo
 
 def construir_catalogo_nodos_logisticos() -> List[Dict[str, Any]]:
     """
-    Construye el inventario geoespacial especializado de la cadena de valor
-    pesquera y comercial para la costa y valles del estado de Colima y su enlace
-    hacia los centros mayoristas de Jalisco.
+    Construye el inventario geoespacial real de la cadena de valor pesquera
+    y comercial para Pescadería Valencia (Matriz Marimar, Av. Elías Zamora
+    Verduzco, Manzanillo, Colima) y sus rutas reales de abasto.
     """
     nodos = [
         {
             "nodo_id": "NOD-01",
-            "nombre": "Pescadería Valencia (Matriz)",
+            "nombre": "Pescadería Valencia (Matriz Marimar)",
             "tipo_nodo": "CENTRO_CONSUMO_VENTA",
-            "categoria": "Comercio Minorista / Almacén Frío",
-            "municipio": "Colima",
+            "categoria": "Comercio Minorista / Conservación en Frío",
+            "municipio": "Manzanillo (Marimar / Valle de las Garzas)",
             "estado": "Colima",
-            "latitud": 19.2433,
-            "longitud": -103.7250,
-            "especie_primaria": "Mojarra / Huachinango / Vela",
+            "latitud": 19.1158,
+            "longitud": -104.3312,
+            "especie_primaria": "Mojarra / Huachinango / Pez Vela",
             "capacidad_frio_ton": 8.5,
             "vulnerabilidad_climatica": "BAJA",
-            "descripcion": "Centro de distribución, venta directa al mostrador y abastecimiento de restaurantes locales."
+            "descripcion": "Único punto de venta comercial real en Av. Elías Zamora Verduzco, Marimar, Manzanillo, Colima. Venta directa al mostrador y conservación en frío."
         },
         {
             "nodo_id": "NOD-02",
-            "nombre": "Muelle de San Pedrito (Puerto Manzanillo)",
+            "nombre": "Muelle Pesquero San Pedrito / Centro (Manzanillo)",
             "tipo_nodo": "DESEMBARQUE_PESQUERO",
-            "categoria": "Pesca Ribereña y Mediana Altura",
+            "categoria": "Pesca Ribereña y Altura",
             "municipio": "Manzanillo",
             "estado": "Colima",
             "latitud": 19.0522,
@@ -118,13 +118,13 @@ def construir_catalogo_nodos_logisticos() -> List[Dict[str, Any]]:
             "especie_primaria": "Huachinango del Pacífico / Pez Vela",
             "capacidad_frio_ton": 15.0,
             "vulnerabilidad_climatica": "ALTA",
-            "descripcion": "Principal punto de desembarque de cooperativas pesqueras ribereñas. Sujeto a cierres de capitanía."
+            "descripcion": "Principal punto de desembarque de Huachinango y Pez Vela (~7.5 km / 15 min hacia Marimar). Sujeto a cierres de Capitanía de Puerto."
         },
         {
             "nodo_id": "NOD-03",
-            "nombre": "Laguna de Cuyutlán (Cooperativas de Escama)",
+            "nombre": "Cooperativa Pesquera de Cuyutlán (Armería)",
             "tipo_nodo": "DESEMBARQUE_PESQUERO",
-            "categoria": "Pesca Estuarina y Ribereña",
+            "categoria": "Pesca Ribereña y de Estero",
             "municipio": "Armería",
             "estado": "Colima",
             "latitud": 18.9667,
@@ -132,77 +132,57 @@ def construir_catalogo_nodos_logisticos() -> List[Dict[str, Any]]:
             "especie_primaria": "Mojarra / Lisa / Robalo",
             "capacidad_frio_ton": 4.0,
             "vulnerabilidad_climatica": "MEDIA",
-            "descripcion": "Cooperativas artesanales de laguna costera con capturas de agua salobre y estuario."
+            "descripcion": "Cooperativa artesanal de pesca ribereña y de estero en Cuyutlán (~34 km carreteros / 35 min hacia Marimar)."
         },
         {
             "nodo_id": "NOD-04",
-            "nombre": "Boca de Pascuales (Zona Costera Tecomán)",
-            "tipo_nodo": "DESEMBARQUE_PESQUERO",
-            "categoria": "Pesca Ribereña en Mar Abierto",
-            "municipio": "Tecomán",
-            "estado": "Colima",
-            "latitud": 18.8475,
-            "longitud": -103.9583,
-            "especie_primaria": "Huachinango / Cazón / Pargo",
-            "capacidad_frio_ton": 3.5,
-            "vulnerabilidad_climatica": "MUY_ALTA",
-            "descripcion": "Litoral con rompiente de alta energía y fuerte afectación recurrente por fenómenos de mar de fondo."
-        },
-        {
-            "nodo_id": "NOD-05",
-            "nombre": "Granjas Acuícolas Cuenca Jalisco/Colima",
+            "nombre": "Granjas Acuícolas de Armería / Tecomán",
             "tipo_nodo": "PRODUCCION_ACUICOLA",
-            "categoria": "Acuicultura de Agua Dulce",
-            "municipio": "Tuxpan / Cuauhtémoc",
-            "estado": "Jalisco / Colima",
-            "latitud": 19.4500,
-            "longitud": -103.8000,
+            "categoria": "Acuicultura Continental Estable",
+            "municipio": "Armería / Tecomán",
+            "estado": "Colima",
+            "latitud": 18.9200,
+            "longitud": -103.8800,
             "especie_primaria": "Mojarra Tilapia Fresca",
             "capacidad_frio_ton": 25.0,
             "vulnerabilidad_climatica": "BAJA",
-            "descripcion": "Complejo de estanques y granjas de cultivo con producción intensiva continua y precios estables."
+            "descripcion": "Producción continental estable de Mojarra (~45–55 km / 45–55 min hacia Marimar), independiente del oleaje marítimo."
         },
         {
-            "nodo_id": "NOD-06",
-            "nombre": "Mercado del Mar de Zapopan",
+            "nodo_id": "NOD-05",
+            "nombre": "Mercado del Mar de Zapopan (Jalisco)",
             "tipo_nodo": "MAYORISTA_REDISTRIBUCION",
-            "categoria": "Central Mayorista de Mariscos",
+            "categoria": "Central Mayorista Regional (SNIIM)",
             "municipio": "Zapopan",
             "estado": "Jalisco",
             "latitud": 20.7233,
             "longitud": -103.3850,
-            "especie_primaria": "Mojarra / Salmón / Mariscos Nacionales",
+            "especie_primaria": "Mojarra / Huachinango / Mariscos Nacionales",
             "capacidad_frio_ton": 180.0,
             "vulnerabilidad_climatica": "BAJA",
-            "descripcion": "Principal nodo mayorista y centro de referencia de cotizaciones SNIIM en el occidente mexicano."
-        },
-        {
-            "nodo_id": "NOD-07",
-            "nombre": "Sucursal Enlace Manzanillo (Pescadería Valencia)",
-            "tipo_nodo": "CENTRO_CONSUMO_VENTA",
-            "categoria": "Bodega de Enlace y Pre-congelado",
-            "municipio": "Manzanillo",
-            "estado": "Colima",
-            "latitud": 19.0700,
-            "longitud": -104.3100,
-            "especie_primaria": "Huachinango / Vela / Filetes",
-            "capacidad_frio_ton": 6.0,
-            "vulnerabilidad_climatica": "MEDIA",
-            "descripcion": "Instalación de recepción primaria, eviscerado, empaque con hielo y embarque hacia Colima."
+            "descripcion": "Nodo mayorista regional de referencia de precios diarios SNIIM (~295 km carreteros / 3.8 hrs hacia Manzanillo)."
         }
     ]
 
-    # Cálculo vectorizado de métricas geodésicas hacia la matriz de Pescadería Valencia (Optimización E3)
+    # Cálculo vectorizado de métricas geodésicas hacia Pescadería Valencia (Marimar, Manzanillo)
     lats = np.array([n["latitud"] for n in nodos], dtype=np.float64)
     lons = np.array([n["longitud"] for n in nodos], dtype=np.float64)
     distancias = haversine_vectorizado(lats, lons, LAT_VALENCIA, LON_VALENCIA)
 
+    # Tiempos reales estimados de traslado carretero hacia Marimar, Manzanillo (hrs)
+    tiempos_reales_hrs = {
+        "NOD-01": 0.0,
+        "NOD-02": 0.25,  # ~15 min
+        "NOD-03": 0.58,  # ~35 min
+        "NOD-04": 0.85,  # ~50 min
+        "NOD-05": 3.80   # ~3.8 hrs
+    }
+
     for idx, n in enumerate(nodos):
         dist_km = float(distancias[idx])
         n["distancia_km_valencia"] = dist_km
-        factor_velocidad = 45.0 if "Zapopan" in n["nombre"] or "Manzanillo" in n["nombre"] else 55.0
-        n["tiempo_traslado_horas"] = round(dist_km / factor_velocidad, 2)
-        n["riesgo_merma_cadena_frio"] = "ALTO" if dist_km > 100 else ("MEDIO" if dist_km > 50 else "BAJO")
+        n["tiempo_traslado_horas"] = tiempos_reales_hrs.get(n["nodo_id"], round(dist_km / 55.0, 2))
+        n["riesgo_merma_cadena_frio"] = "ALTO" if dist_km > 100 else ("MEDIO" if dist_km > 30 else "BAJO")
 
     return nodos
 
@@ -366,8 +346,8 @@ def crear_mapa_interactivo_folium(
 
     grupo_nodos.add_to(mapa)
 
-    # 4. Control de Capas y MiniMapa
-    folium.LayerControl(collapsed=False).add_to(mapa)
+    # 4. Control de Capas colapsado para evitar traslape con popups + MiniMapa
+    folium.LayerControl(collapsed=True).add_to(mapa)
     plugins.MiniMap(toggle_display=True, position="bottomright").add_to(mapa)
 
     return mapa
@@ -445,8 +425,8 @@ def generar_mapa_estatico_png(
 
     # Estilizado y títulos
     ax.set_title(
-        "Observatorio Pescadería Valencia — Cadena de Abasto y Nodos Logísticos\n"
-        "Región Colima - Litoral de Manzanillo - Zapopan (Jalisco)",
+        "Observatorio Pescadería Valencia (Marimar, Manzanillo) — Red Real de Abasto\n"
+        "Manzanillo (Marimar, San Pedrito) - Armería (Cuyutlán) - Tecomán - Zapopan",
         fontsize=13,
         fontweight="bold",
         pad=15,

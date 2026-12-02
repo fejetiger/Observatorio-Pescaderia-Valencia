@@ -216,8 +216,8 @@ def rastrear_linaje_extremo_a_extremo() -> Tuple[pd.DataFrame, pd.DataFrame, Dic
                 "ruta_csv": "data/plata/nodos_logisticos_colima.csv",
                 "ruta_geojson": "data/plata/nodos_logisticos_colima.geojson",
                 "crs": "EPSG:4326 (WGS84)",
-                "total_nodos": 7,
-                "cobertura": "Colima, Manzanillo, Tecomán, Armería y Zapopan"
+                "total_nodos": 5,
+                "cobertura": "Manzanillo (Marimar, San Pedrito), Armería (Cuyutlán), Tecomán y Zapopan"
             }
         },
         "grafo_aristas": [

@@ -175,7 +175,7 @@ def generar_pdf():
     story.append(Paragraph("(a) ¿De dónde salen los datos?", st["H2"]))
     story.append(Paragraph("• <b>Precios Mayoristas (SNIIM - Secretaría de Economía):</b> Cotizaciones semanales de referencia en el corredor Occidente, recolectadas con cortesía (Crawl-delay: 5s, User-Agent explícito).", st["Bullet"]))
     story.append(Paragraph("• <b>Variables Hidrometeorológicas (Open-Meteo Historical & Marine API):</b> Precipitación (mm), viento (km/h), ráfagas y oleaje (m) en el litoral de Manzanillo (19.0522° N, -104.3158° W), bajo licencia CC BY 4.0.", st["Bullet"]))
-    story.append(Paragraph("• <b>Red Geoespacial (SEMAR / Capitanía / INEGI):</b> 7 nodos logísticos en Colima, Manzanillo, Armería, Tecomán y Zapopan, más 1 polígono de alerta marítima en EPSG:4326.", st["Bullet"]))
+    story.append(Paragraph("• <b>Red Geoespacial (SEMAR / Capitanía / INEGI):</b> 5 nodos logísticos reales centrados en Pescadería Valencia (Av. Elías Zamora Verduzco, Marimar, Manzanillo), conectando San Pedrito, Cuyutlán, granjas de Armería/Tecomán y Zapopan en EPSG:4326.", st["Bullet"]))
 
     story.append(Paragraph("(b) ¿Cómo sabemos que es cierto?", st["H2"]))
     story.append(Paragraph("• <b>Puerta de Calidad Vectorizada (Pandera):</b> Evalúa tipos, especies permitidas, precios > 0, consistencia lógica (min <= freq <= max con tolerancia 0.05) y rangos físicos. De 111 registros evaluados, 108 fueron aprobados y 3 casos anómalos (2.70%) fueron aislados en <i>data/cuarentena/registros_invalidos.csv</i> con <i>motivo_rechazo</i> explícito.", st["Bullet"]))
@@ -193,7 +193,7 @@ def generar_pdf():
         "1. CAPA BRONCE (src/extractor_bronce.py) -> data/bronce/precios_clima_historico_36p.csv (108 filas)<br/>"
         "2. PUERTA PANDERA (src/pipeline_plata_oro.py) -> Cuarentena (3) | Aprobados (108)<br/>"
         "3. CAPA PLATA (Imputación MCAR/MAR + IQR Estratificado + MinMax/ZScore + float32/int16)<br/>"
-        "4. CAPA GEOESPACIAL (src/fuente_geoespacial.py) -> 7 nodos WGS84 + Mapa Folium HTML/PNG<br/>"
+        "4. CAPA GEOESPACIAL (src/fuente_geoespacial.py) -> 5 nodos reales WGS84 + Mapa Folium HTML/PNG<br/>"
         "5. CAPA ORO + LINAJE O(1) (src/linaje_e2.py) -> 27 filas mensuales + SHA-256 W3C PROV<br/>"
         "6. BENCHMARK Y PUBLICACIÓN (src/benchmark_e3.py) -> data/publicado/ (CC BY 4.0 + Datasheet)"
     )
@@ -210,7 +210,7 @@ def generar_pdf():
     story.append(Paragraph("3. Resultados Consolidados de E0 a E3", st["H1"]))
     story.append(Paragraph(
         "• <b>E1 (Calidad y Estadística U3):</b> Rango limpio $74.38–$241.14 MXN/kg (0 nulos). Series de tiempo: Holt ganó en Mojarra (MAPE=1.50%) y Huachinango (MAPE=1.13%), SES en Pez Vela (MAPE=3.37%), con Ljung-Box p > 0.36 y correlación precio–oleaje r=0.733 en especies silvestres.<br/>"
-        "• <b>E2 (Geoespacial, Linaje y Diseño Factorial U4):</b> 7 nodos logísticos, 100% trazabilidad SHA-256. Experimento 2³ (24 corridas, R²=90.35%, Levene p=0.561) validó Parquet (p<0.0001) e IQR_Estratificado en ANOVA 3×3; diseño fraccionado 2^(4-1) (I=ABCD) ahorró 50% de corridas.<br/>"
+        "• <b>E2 (Geoespacial, Linaje y Diseño Factorial U4):</b> 5 nodos reales (Marimar, Manzanillo), 100% trazabilidad SHA-256. Experimento 2³ (24 corridas, R²=90.35%, Levene p=0.561) validó Parquet (p<0.0001) e IQR_Estratificado en ANOVA 3×3; diseño fraccionado 2^(4-1) (I=ABCD) ahorró 50% de corridas.<br/>"
         "• <b>E3 (Optimización, Publicación y Multivariado U5):</b> Dataset publicado bajo CC BY 4.0. PCA (PC1+PC2 = 88.82% varianza) y MANOVA (Lambda de Wilks=0.0075, F=55.53, p<0.0001) confirman separación significativa de perfiles entre las 3 especies. Tablero interactivo en <i>tablero/app.py</i>.",
         st["Body"]
     ))

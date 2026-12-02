@@ -17,7 +17,7 @@
 ## 1. Resumen Ejecutivo del Hito E2
 
 La entrega **[E2]** consolida la madurez de la plataforma de datos mediante tres pilares críticos de la ingeniería de datos moderna:
-1. **Integración de una Fuente Especializada Geoespacial:** Incorporación de 7 nodos logísticos y pesqueros en Colima y Jalisco con GeoPandas, cálculo de distancias geodésicas (Haversine), modelado del polígono de alerta marítima de Manzanillo y generación de visualizaciones cartográficas interactivas (Folium HTML) y estáticas (PNG).
+1. **Integración de una Fuente Especializada Geoespacial:** Incorporación de 5 nodos estratégicos reales en Manzanillo, Armería, Tecomán y Zapopan con GeoPandas, cálculo de distancias geodésicas (Haversine), modelado del polígono de alerta marítima de Manzanillo y generación de visualizaciones cartográficas interactivas (Folium HTML) y estáticas (PNG).
 2. **Motor de Linaje y Trazabilidad de Extremo a Extremo:** Cada observación analítica en la Capa Oro queda vinculada criptográficamente (SHA-256) con sus registros fuente en Capa Bronce, sus `periodo_id`s contribuyentes y las transformaciones aplicadas en Capa Plata.
 3. **Declaración Integral de Ética y Legalidad (`docs/etica-datos.md`):** Cumplimiento de ToS, análisis de `robots.txt` (`Crawl-delay: 5`), atribución de licencias abiertas (CC BY 4.0, ODbL, Libre Uso MX), mitigación explícita de sesgos (estacionalidad y geografía) y política de cero PII.
 
@@ -27,10 +27,10 @@ La entrega **[E2]** consolida la madurez de la plataforma de datos mediante tres
 
 Se implementó el módulo [`src/fuente_geoespacial.py`](../../src/fuente_geoespacial.py) y el notebook interactivo [`docs/E2/geoespacial.ipynb`](geoespacial.ipynb):
 
-- **Entidades Mapeadas (7 Nodos Estratégicos):**
-  - **CENTRO_CONSUMO_VENTA (2):** Pescadería Valencia Matriz (Colima) y Bodega Enlace (Manzanillo).
-  - **DESEMBARQUE_PESQUERO (3):** Muelle de San Pedrito (Manzanillo), Laguna de Cuyutlán (Armería) y Boca de Pascuales (Tecomán).
-  - **PRODUCCION_ACUICOLA (1):** Granjas Acuícolas de Tilapia de la Cuenca Jalisco/Colima.
+- **Entidades Mapeadas (5 Nodos Estratégicos Reales):**
+  - **CENTRO_CONSUMO_VENTA (1):** Pescadería Valencia (Matriz Marimar, Av. Elías Zamora Verduzco, Manzanillo, Colima — `19.1158, -104.3312`).
+  - **DESEMBARQUE_PESQUERO (2):** Muelle Pesquero San Pedrito / Centro (Manzanillo) y Cooperativa Pesquera de Cuyutlán (Armería).
+  - **PRODUCCION_ACUICOLA (1):** Granjas Acuícolas de Armería / Tecomán (Colima).
   - **MAYORISTA_REDISTRIBUCION (1):** Mercado del Mar de Zapopan (Jalisco).
 - **Polígono de Riesgo Marítimo:** Delimitación vectorial del litoral Manzanillo - Cuyutlán sujeto a eventos de Mar de Fondo y Ciclones Tropicales.
 - **Métricas Geoespaciales:** Distancia geodésica a matriz (km), tiempos de flete carretero estimados (hrs) y nivel de vulnerabilidad de la cadena de frío.

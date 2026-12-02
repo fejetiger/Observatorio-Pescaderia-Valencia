@@ -290,10 +290,10 @@ df_met = datos["metricas"]
 # -----------------------------------------------------------------------------
 st.markdown("""
 <div class="hero-banner">
-    <div class="hero-badge">🌊 Inteligencia Comercial Pesquera · Colima & Manzanillo</div>
+    <div class="hero-badge">🌊 Inteligencia Comercial Pesquera · Av. Elías Zamora Verduzco (Marimar), Manzanillo</div>
     <h1 class="hero-title">Observatorio de Precios y Abasto — Pescadería Valencia</h1>
     <p class="hero-sub">
-        Monitoreo estratégico de precios frescos, alertas climáticas portuarias y proyecciones de compra para proteger el margen del negocio.
+        Monitoreo estratégico de precios frescos, alertas climáticas portuarias y rutas de abasto para Pescadería Valencia (Marimar, Manzanillo, Colima).
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -313,7 +313,7 @@ tab1, tab2, tab3, tab4 = st.tabs([
 # =============================================================================
 with tab1:
     st.markdown(
-        '<div class="tab-subtitle"><b>¿Qué muestra esta sección?</b> Monitoreo en tiempo real de precios actuales en Colima y Manzanillo, estado de rutas logísticas y respaldo de calidad de los datos.</div>',
+        '<div class="tab-subtitle"><b>¿Qué muestra esta sección?</b> Monitoreo en tiempo real de precios actuales en Pescadería Valencia (Marimar, Manzanillo), estado de rutas desde muelles de Manzanillo, granjas de Armería/Tecomán y referencia mayorista en Zapopan.</div>',
         unsafe_allow_html=True
     )
 
@@ -332,10 +332,10 @@ with tab1:
     render_kpi(c3, "Filete de Pez Vela", f"${p_vela:.2f} /kg", f"Puerto: {etiqueta_riesgo}", "info")
     render_kpi(c4, "Registros Verificados", f"{len(df_plata)} sem. / {len(df_oro)} mes.", "100% Auditados · Cero PII", "ok")
 
-    st.markdown("### 🗺️ Red de Abasto y Puntos Críticos (Manzanillo – Colima – Zapopan)")
+    st.markdown("### 🗺️ Red Real de Abasto hacia Matriz Marimar (Manzanillo – Armería/Tecomán – Zapopan)")
     st.caption(
-        "Guía rápida: Los íconos azules muestran centros de venta y bodegas; los marcadores costeros señalan muelles sujetos a cierres de Capitanía de Puerto; "
-        "el área sombreada en Manzanillo indica la zona de vigilancia por mar de fondo y ciclones."
+        "Guía rápida: El marcador rojo señala el único punto de venta real (Pescadería Valencia en Av. Elías Zamora Verduzco, Marimar, Manzanillo); "
+        "los marcadores costeros muestran muelles de Manzanillo/Cuyutlán y granjas de Armería/Tecomán; el área sombreada indica vigilancia por mar de fondo y ciclones."
     )
 
     col_mapa, col_sello = st.columns([2.2, 1.0])

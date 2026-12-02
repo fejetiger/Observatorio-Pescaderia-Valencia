@@ -17,7 +17,7 @@
 
 La etapa **[E2]** representa el tránsito desde un pipeline analítico cerrado hacia un ecosistema de datos contextualizado, auditable y éticamente defendible. Los objetivos técnicos alcanzados en este hito comprenden:
 
-1. **Integración Geoespacial Especializada:** Modelado explícito de los 7 nodos críticos de la cadena de valor pesquera y comercial de Pescadería Valencia, vinculando coordenadas geográficas reales, distancias de transporte y zonas de riesgo marítimo.
+1. **Integración Geoespacial Especializada:** Modelado explícito de los 5 nodos reales de la cadena de valor pesquera y comercial de **Pescadería Valencia (Matriz Marimar, Av. Elías Zamora Verduzco, Manzanillo, Colima)**, vinculando coordenadas geográficas reales, distancias de transporte y zonas de riesgo marítimo.
 2. **Infraestructura de Trazabilidad y Linaje:** Implementación de un motor de procedencia que garantiza que cada métrica analítica de la Capa Oro sea rastreable hasta su bloque de datos crudos de origen en la Capa Bronce mediante hashes criptográficos SHA-256 y surrogate keys.
 3. **Formalización Ética y Cumplimiento Normativo:** Publicación del marco de gobernanza en `docs/etica-datos.md`, auditando directivas de `robots.txt`, respeto a ToS y mitigación de sesgos algorítmicos.
 
@@ -31,17 +31,15 @@ Durante las entrevistas iniciales de la entrega E0, Don Aurelio Valencia señal�
 La ingeniería de datos tradujo este conocimiento empírico en una estructura vectorial formal:
 
 ```
-Nodos Estratégicos Mapeados:
+Nodos Estratégicos Reales Mapeados (hacia Matriz Marimar, Manzanillo):
 ========================================================================================
-ID      Nodo                                 Tipo                  Dist. Matriz   Riesgo
+ID      Nodo                                     Tipo                  Tiempo Est. Riesgo
 ----------------------------------------------------------------------------------------
-NOD-01  Pescadería Valencia (Matriz)         Consumo / Venta       0.0 km         BAJO
-NOD-02  Muelle San Pedrito (Manzanillo)      Desembarque Marino    69.6 km        ALTO
-NOD-03  Laguna de Cuyutlán (Armería)         Desembarque Estuario  56.3 km        MEDIO
-NOD-04  Boca de Pascuales (Tecomán)          Desembarque Marino    50.8 km        MUY_ALTO
-NOD-05  Granjas Acuícolas Jalisco/Colima     Acuicultura           24.3 km        BAJO
-NOD-06  Mercado del Mar de Zapopan           Mayorista Central     168.4 km       BAJO
-NOD-07  Bodega Enlace Manzanillo             Recepción / Frec.     67.5 km        MEDIO
+NOD-01  Pescadería Valencia (Matriz Marimar)     Consumo / Venta       0.00 hrs    BAJO
+NOD-02  Muelle San Pedrito / Centro (Manzanillo) Desembarque Marino    0.25 hrs    ALTO
+NOD-03  Cooperativa Cuyutlán (Armería)           Desembarque Estuario  0.58 hrs    MEDIA
+NOD-04  Granjas Acuícolas Armería / Tecomán      Acuicultura           0.85 hrs    BAJO
+NOD-05  Mercado del Mar de Zapopan (Jalisco)     Mayorista SNIIM       3.80 hrs    BAJO
 ========================================================================================
 ```
 

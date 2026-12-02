@@ -19,7 +19,7 @@ Para transformar esta incertidumbre en decisiones basadas en evidencia, se const
 Los datos provienen de tres fuentes públicas y geoespaciales verificables, documentadas en `data/bronce/metadatos_extraccion.json` y `docs/etica-datos.md`:
 1. **Precios Mayoristas (SNIIM — Secretaría de Economía):** Cotizaciones semanales de referencia para el corredor Occidente (Mercado del Mar Zapopan / puntos regionales), capturadas respetando políticas de cortesía (`Crawl-delay: 5s` y `User-Agent` explícito).
 2. **Variables Hidrometeorológicas y Oceanográficas (Open-Meteo Historical & Marine API):** Precipitación acumulada (mm), velocidad y ráfagas máximas de viento (km/h) y altura de oleaje (m) geolocalizadas en el litoral de Manzanillo (`19.0522° N, -104.3158° W`), bajo licencia abierta CC BY 4.0.
-3. **Red Logística Geoespacial (SEMAR / Capitanía de Puerto / INEGI):** Catálogo vectorial WGS84 (`EPSG:4326`) de **7 nodos logísticos** (Muelle de San Pedrito, Laguna de Cuyutlán, Granjas de Tecomán, Pescadería Valencia Matriz y Sucursal Manzanillo, Mercado del Mar Zapopan) y polígono de alerta marítima en `data/plata/nodos_logisticos_colima.geojson`.
+3. **Red Logística Geoespacial (SEMAR / Capitanía de Puerto / INEGI):** Catálogo vectorial WGS84 (`EPSG:4326`) de **5 nodos logísticos reales** centrados en **Pescadería Valencia (Matriz Marimar, Av. Elías Zamora Verduzco, Manzanillo, Colima)**, conectando Muelle San Pedrito, Cooperativa Cuyutlán, Granjas Acuícolas de Armería/Tecomán y Mercado del Mar de Zapopan en `data/plata/nodos_logisticos_colima.geojson`.
 
 ### (b) ¿Cómo sabemos que es cierto?
 La veracidad de cada cifra publicada se garantiza mediante tres barreras técnicas automatizadas:
@@ -107,7 +107,7 @@ python src/demo_en_vivo.py
 - **Imputación y Outliers:** Interpolación lineal temporal (**MCAR**) para telemetría climática, mediana condicionada por `(producto, temporada)` (**MAR**) para precios y **IQR estratificado** preservando el alza real de Semana Santa y huracanes. Rango limpio resultante: `$74.38` a `$241.14 MXN/kg` (promedio general `$128.52 MXN/kg`, `0` nulos).
 
 ### 3.2 Enriquecimiento Geoespacial, Ética y Linaje (`E2`)
-- **Red Geoespacial:** `7` nodos logísticos conectados mediante `6` rutas hacia la Matriz Colima (`19.2433° N, -103.7250° W`) y `1` polígono de alerta marítima en Manzanillo–Cuyutlán, exportados en GeoJSON (`EPSG:4326`), mapa interactivo (`docs/E2/mapa_observatorio.html`) y mapa estático (`docs/E2/mapa_observatorio.png`).
+- **Red Geoespacial:** `5` nodos logísticos reales conectados mediante `4` rutas hacia **Pescadería Valencia (Matriz Marimar, Av. Elías Zamora Verduzco, Manzanillo — `19.1158° N, -104.3312° W`)** y `1` polígono de alerta marítima en Manzanillo–Cuyutlán, exportados en GeoJSON (`EPSG:4326`), mapa interactivo (`docs/E2/mapa_observatorio.html`) y mapa estático (`docs/E2/mapa_observatorio.png`).
 - **Ética y Legalidad (`docs/etica-datos.md`):** Cumplimiento de ToS, ODbL (OpenStreetMap), CC BY 4.0 (Open-Meteo), política Cero PII y transparencia metodológica.
 - **Linaje SHA-256:** `100%` de cobertura (`27/27` registros Oro trazados hasta sus `periodo_id` de Bronce en `data/oro/linaje_registros.csv` y `data/oro/grafo_linaje_e2.json`).
 

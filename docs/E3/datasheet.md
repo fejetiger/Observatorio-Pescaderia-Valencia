@@ -85,6 +85,16 @@ Cada fila del dataset publicado (`observatorio_pescaderia_valencia_oro.csv`) rep
 - **Cobertura temporal:** Serie calibrada de 36 periodos semanales consecutivos (2025–2026) cubriendo el ciclo completo de lluvias/huracanes y transición hacia temporada regular/Cuaresma.
 - **Orquestación:** Pipeline automatizado semanalmente mediante GitHub Actions (`.github/workflows/extractor.yml`) con políticas de *rate-limiting* respetuosas (`Crawl-delay` y sin sobrecarga a portales públicos).
 
+### 3.3 Justificación Técnica por Fuente, Limitaciones y Plan B (Sesiones #54 y #55)
+
+| Fuente Real | ¿Por qué esta fuente y no otra? | Estructura de Datos Entregada | Transformación Mínima Requerida | Limitaciones Reales y Cumplimiento Legal |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. SNIIM Precios Pesqueros** *(Secretaría de Economía)* | Es la única fuente pública oficial en México con series históricas semanales y diarias de precios mayoristas por especie y central de abasto, evitando encuestas informales no auditables. | Tablas HTML / CSV semiestructuradas (`fecha`, `especie`, `presentación`, `precio_min`, `precio_max`, `precio_frec`). | Homogeneización de fechas a ISO-8601 (`YYYY-MM-DD`), limpieza de cadenas, coerción numérica `float32` y validación lógica `min <= freq <= max` en Pandera. | Latencia de publicación diaria/semanal y posibles cambios en HTML. Cumple `robots.txt` (`Crawl-delay: 5s`, sin acceso a `/cgi-bin/` ni `/tmp/`) y LGTAIP (Libre Uso MX). |
+| **2. Open-Meteo Marine & Weather API** | API abierta gratuita sin clave privada que entrega simultáneamente variables atmosféricas y oceanográficas (oleaje, ráfagas y precipitación) geolocalizadas en Manzanillo, superior a APIs puramente terrestres. | JSON estructurado por series horarias/diarias (`time`, `precipitation_sum`, `wind_speed_10m_max`, `wave_height_max`). | Agregación semanal por `periodo_id`, alineación temporal con semanas SNIIM e interpolación lineal (MCAR) si hay huecos de telemetría. | Límite de uso justo **< 10,000 req/día** (el observatorio consume < 5 req/semana, < 0.05%). Licencia **CC BY 4.0**. |
+| **3. Red Geoespacial Manzanillo–Armería–Zapopan** | Modela la logística física real hacia **Pescadería Valencia (Av. Elías Zamora Verduzco, Marimar, Manzanillo)**, diferenciando muelles expuestos a cierres de Capitanía (SEMAR) frente a granjas acuícolas continentales. | Catálogo tabular + capa vectorial GeoJSON (`EPSG:4326`, 5 nodos, 4 rutas y 1 polígono marítimo). | Cálculo vectorizado de distancias geodésicas (Haversine NumPy), tiempos de traslado y serialización portátil `gdf.to_json()` sin drivers GDAL C++. | Cobertura acotada al Pacífico Central (5 nodos reales). Cumple **ODbL** (OpenStreetMap) y Marco Geoestadístico INEGI. |
+
+- **Plan B Técnico (Resiliencia Operativa y Demo Day):** Ante cualquier caída de red, latencia de SNIIM o restricción de cuota en Open-Meteo, el pipeline cuenta con **caché local inmutable** en `data/bronce/precios_clima_historico_36p.csv` (36 semanas calibradas, `SHA-256` verificado), permitiendo ejecutar de forma 100% *offline* la Puerta de Calidad Pandera, el motor de linaje y el tablero Streamlit sin interrupción del servicio.
+
 ---
 
 ## 4. Preprocesamiento, Limpieza y Linaje (Preprocessing / Cleaning)

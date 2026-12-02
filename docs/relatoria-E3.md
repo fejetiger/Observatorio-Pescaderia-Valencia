@@ -33,12 +33,19 @@ Se aplicaron mejoras directas sin romper la compatibilidad con los contratos de 
 
 ---
 
-## 3. Resultados Cuantitativos Consolidados
+## 3. Resultados Cuantitativos Consolidados (Antes vs. Después)
 
-El benchmark automatizado en `src/benchmark_e3.py` (`data/oro/metricas_optimizacion_e3.csv`) arrojó las siguientes mejoras globales:
-- **Reducción de Pico de Memoria RAM:** **-65.34%** (`2,445.61 KB -> 847.53 KB`).
-- **Aceleración del Tiempo de Procesamiento Global:** **+8.95%** (`2.2086s -> 2.0109s`), destacando **+24.29%** en linaje y **+14.05%** en ingesta Bronce.
-- **Confiabilidad / Reducción de Fallos:** **0 fallos no manejados** (`100%` de los 3 casos anómalos aislados en Cuarentena con motivo documentado y `0` valores nulos en el dataset publicado).
+El benchmark automatizado en `src/benchmark_e3.py` (`data/oro/metricas_optimizacion_e3.csv`) arrojó las siguientes mejoras medidas con `time.perf_counter()` y `tracemalloc`:
+
+| Módulo | Tiempo Antes (s) | Tiempo Después (s) | Mejora Tiempo (%) | RAM Pico Antes (KB) | RAM Pico Después (KB) | Reducción RAM (%) | Fallos (Antes -> Después) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `src/extractor_bronce.py` | 0.0804 | 0.0691 | +14.05% | 650.01 | 406.35 | -37.49% | 0 -> 0 |
+| `src/pipeline_plata_oro.py` | 1.2099 | 1.2079 | +0.17% | 2445.61 | 847.53 | **-65.34%** | 3 -> 0 *(100% enrutados)* |
+| `src/fuente_geoespacial.py` | 0.0681 | 0.0902 | -32.45% *(overhead NumPy N=5)* | 5.77 | 15.52 | -168.98% | 0 -> 0 |
+| `src/linaje_e2.py` | 0.8502 | 0.6437 | **+24.29%** | 322.75 | 311.25 | -3.56% | 0 -> 0 |
+| **TOTAL PIPELINE E3** | **2.2086** | **2.0109** | **+8.95%** | **2445.61** | **847.53** | **-65.34%** | **3 -> 0** |
+
+Adicionalmente, en el experimento factorial $2^3$ (`data/oro/experimento_2k_resultados.csv`, `R² = 90.35%`) se comparó la serialización **CSV vs. Parquet**, demostrando que **Parquet** reduce significativamente el tiempo de escritura/lectura (`p < 0.00001`), logrando una corrida de confirmación óptima de **`11.80 ms`** (`0` errores y `0` nulos remanentes en Capa Oro).
 
 ---
 

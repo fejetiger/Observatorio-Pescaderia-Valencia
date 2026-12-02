@@ -48,9 +48,9 @@ El Observatorio de Precios y Disponibilidad de Pescadería Valencia opera bajo e
 
 ### 2.2 APIs Meteorológicas (Open-Meteo & OpenWeatherMap)
 - **Licenciamiento:** Open-Meteo opera bajo la licencia abierta internacional **Creative Commons Attribution 4.0 (CC BY 4.0)**, permitiendo copiar, redistribuir, transformar y generar obras derivadas para cualquier propósito, incluso comercial, con la debida atribución de autoría.
-- **Cuotas de Acceso y Límites:** Se acatan estrictamente las políticas de uso justo (Fair Use Policy):
-  - Ingesta limitada a consultas batch semanales (1 petición por semana observada).
-  - Volumen de tráfico inferior al 0.01% de las cuotas permitidas para entornos no comerciales.
+- **Cuotas de Acceso, Límites y Plan B Técnico:** Se acatan estrictamente las políticas de uso justo (Fair Use Policy):
+  - Límite de referencia en Open-Meteo: **< 10,000 peticiones/día** (el observatorio realiza únicamente consultas batch semanales, consumiendo `< 0.05%` de la cuota permitida).
+  - **Plan B de Resiliencia:** Si Open-Meteo o SNIIM presentan indisponibilidad temporal, latencia de publicación o límite de peticiones durante la operación o el Demo Day, el extractor activa automáticamente el respaldo en caché local inmutable (`data/bronce/precios_clima_historico_36p.csv`, cobertura histórica de 36 semanas) sin interrumpir la Puerta de Calidad ni el tablero.
 
 ### 2.3 Datos Geoespaciales y Cartografía (INEGI & OpenStreetMap)
 - **Licencia ODbL:** Las entidades vectoriales y topónimos basados en OpenStreetMap se distribuyen bajo la licencia *Open Data Commons Open Database License* (ODbL).

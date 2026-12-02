@@ -154,7 +154,7 @@ El dataset curado (`data/publicado/observatorio_pescaderia_valencia_oro.csv`) es
 ## 5. Relatoría Final de Aprendizaje (E0 a E4)
 
 ### 5.1 Historia Cronológica del Proyecto
-- **E0 (Arranque y Captura):** Entrevista de campo con Don Aurelio Valencia, definición de las 3 preguntas analíticas, creación de `src/extractor_bronce.py` (108 registros semanales) y automatización inicial en GitHub Actions.
+- **E0 (Arranque y Captura):** Entrevista de campo con Angel Montes Valencia, definición de las 3 preguntas analíticas, creación de `src/extractor_bronce.py` (108 registros semanales) y automatización inicial en GitHub Actions.
 - **E1 (Capa Plata y Puerta de Calidad):** Implementación de Pandera, aislamiento activo en Cuarentena, imputación MCAR/MAR y diseño de IQR estratificado.
 - **E2 (Geoespacial, Ética y Linaje):** Integración de 7 nodos logísticos en GeoPandas/Folium, marco legal/Cero PII (`docs/etica-datos.md`) y linaje criptográfico SHA-256.
 - **E3 (Optimización y Publicación):** Perfilado con `tracemalloc` y `perf_counter`, vectorización de reglas, reducción de RAM en `65.34%`, publicación CC BY 4.0 y *Datasheet for Datasets*.

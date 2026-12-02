@@ -107,7 +107,7 @@ flowchart TD
 - **La Mitigación:** Implementación del **IQR Estratificado** en `src/pipeline_plata_oro.py`, donde los umbrales de atipicidad se calculan de manera condicionada al estrato `(producto_foco, temporada)`. Los picos de demanda católica se preservan como variaciones válidas y se etiquetan explícitamente (`es_pico_estacional_real = True`).
 
 ### 4.2 Mitigación del Sesgo de Cobertura y Asimetría de Mercado
-- **El Problema:** Los precios mayoristas del Mercado del Mar de Zapopan reflejan una economía de gran escala y mayor liquidez que los desembarques artesanales de Manzanillo, lo cual podría inducir a Don Aurelio a cotizaciones irreales para el pescador ribereño.
+- **El Problema:** Los precios mayoristas del Mercado del Mar de Zapopan reflejan una economía de gran escala y mayor liquidez que los desembarques artesanales de Manzanillo, lo cual podría inducir a Angel Montes a cotizaciones irreales para el pescador ribereño.
 - **La Mitigación:** Diferenciación estricta entre especies de cultivo (Mojarra) dependientes del corredor Zapopan/granjas, y especies marinas silvestres (Huachinango y Pez Vela), cuyo modelo predictivo prioriza las variables locales de Capitanía de Puerto y rompiente de olas en Manzanillo.
 
 ### 4.3 Mitigación del Sesgo de Selección Geográfica

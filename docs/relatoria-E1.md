@@ -143,7 +143,7 @@ La **Capa Oro** consolida una vista agregada mensual por producto (`data/oro/dat
 ### 5.1 Nuevas Características de Negocio Calculadas en Oro:
 - `coeficiente_variacion_precio_pct`:
   $$\text{CV} = \left( \frac{\sigma_{precio}}{\mu_{precio}} \right) \times 100$$
-  Permite a Don Aurelio evaluar qué especie tiene mayor riesgo de descontrol de presupuesto en cada mes.
+  Permite a Angel Montes evaluar qué especie tiene mayor riesgo de descontrol de presupuesto en cada mes.
 - `indice_vulnerabilidad_climatica`:
   $$\text{IVC} = \min\left(10, \; 1.5 \times \text{dias\_cierre} + 1.0 \times \text{alertas\_severas} + \frac{\text{precipitacion\_mm}}{50}\right)$$
   Métrica sintética en escala 0 a 10 que cuantifica la presión ambiental sobre el suministro de Manzanillo.

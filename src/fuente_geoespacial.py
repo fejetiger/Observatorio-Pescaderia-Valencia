@@ -256,7 +256,7 @@ def crear_mapa_interactivo_folium(
     """Construye un mapa cartográfico interactivo avanzado en Folium con diseño profesional."""
     logger.info("Construyendo visualización cartográfica interactiva en Folium...")
 
-    # Mapa base OpenStreetMap estándar libre de API keys
+    # Mapa base OpenStreetMap estándar libre de API keys (enmarcado en Dark Mode)
     mapa = folium.Map(
         location=[19.1200, -104.0000],
         zoom_start=9,

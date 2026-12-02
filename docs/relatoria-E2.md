@@ -26,7 +26,7 @@ La etapa **[E2]** representa el tránsito desde un pipeline analítico cerrado h
 ## 2. Hallazgos y Decisiones de Diseño en el Componente Geoespacial
 
 ### 2.1 La Dimensión Espacial del Riesgo Pesquero
-Durante las entrevistas iniciales de la entrega E0, Don Aurelio Valencia señaló que *"el huachinango depende de si las pangas pudieron salir en Manzanillo o Pascuales, pero la mojarra llega en camioneta desde granjas o desde Zapopan"*. 
+Durante las entrevistas iniciales de la entrega E0, Angel Montes Valencia señaló que *"el huachinango depende de si las pangas pudieron salir en Manzanillo o Pascuales, pero la mojarra llega en camioneta desde granjas o desde Zapopan"*. 
 
 La ingeniería de datos tradujo este conocimiento empírico en una estructura vectorial formal:
 

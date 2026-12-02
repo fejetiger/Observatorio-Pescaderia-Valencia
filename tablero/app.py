@@ -3,11 +3,13 @@
 """
 =============================================================================
 PROYECTO: Observatorio de Precios y Disponibilidad - Pescadería Valencia
-MÓDULO:   Tablero Ejecutivo Interactivo (tablero/app.py)
+MÓDULO:   Tablero Ejecutivo Dark Mode (tablero/app.py)
 AUTOR:    Felipe Sandoval
+CLIENTE:  Angel Montes Valencia (Av. Elías Zamora Verduzco, Marimar, Manzanillo)
 DESCRIPCIÓN:
-    Interfaz ejecutiva en estética Marítima / Azul Marino orientada a decisiones
-    comerciales para Don Aurelio Valencia y compradores de productos del mar.
+    Tablero ejecutivo en modo oscuro (Dark Navy & Ocean Slate) diseñado en
+    lenguaje claro y cotidiano para decisiones comerciales de compra,
+    inventario y gestión de riesgo pesquero.
 =============================================================================
 """
 
@@ -26,7 +28,7 @@ import streamlit.components.v1 as components
 # CONFIGURACIÓN DE PÁGINA
 # -----------------------------------------------------------------------------
 st.set_page_config(
-    page_title="Observatorio Pescadería Valencia | Inteligencia Comercial",
+    page_title="Pescadería Valencia | Tablero Comercial",
     page_icon="🐟",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -39,199 +41,218 @@ DIR_CUARENTENA = BASE_DIR / "data" / "cuarentena"
 DIR_PUB = BASE_DIR / "data" / "publicado"
 DIR_DOCS = BASE_DIR / "docs"
 
-# Paleta Marítima / Azul Marino Ejecutivo
-NAVY_DARK = "#0A192F"
-NAVY_MID = "#112240"
-NAVY_BORDER = "#0F294A"
-OCEAN_BLUE = "#2563EB"
-CYAN_ACCENT = "#0891B2"
-TEAL_OK = "#0D9488"
-AMBER_WARN = "#D97706"
-CORAL_RISK = "#DC2626"
+# Paleta Dark Navy & Ocean Slate
+BG_MAIN = "#070D19"
+BG_CARD = "#111C33"
+BG_GRID = "#1E293B"
+CYAN_ACCENT = "#38BDF8"
+TEAL_ACCENT = "#2DD4BF"
+AMBER_ACCENT = "#FBBF24"
+CORAL_ACCENT = "#F87171"
+TEXT_LIGHT = "#F8FAFC"
+TEXT_MUTED = "#E2E8F0"
 
 # -----------------------------------------------------------------------------
-# CSS PERSONALIZADO (ESTÉTICA EJECUTIVA AZUL MARINO)
+# CSS PERSONALIZADO (DARK MODE EJECUTIVO DE ALTO CONTRASTE)
 # -----------------------------------------------------------------------------
 st.markdown("""
 <style>
-    /* Ocultar elementos por defecto de Streamlit */
+    /* Ocultar menús y pie por defecto de Streamlit */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
-    header[data-testid="stHeader"] {background: transparent; height: 0.5rem;}
+    header[data-testid="stHeader"] {background: transparent; height: 0.4rem;}
     .stDeployButton {display: none;}
 
-    /* Fondo principal */
+    /* Fondo principal Dark Navy */
     .stApp {
-        background-color: #F4F7FB;
-        color: #0F172A;
+        background-color: #070D19;
+        color: #F8FAFC;
     }
 
-    /* Contenedor principal */
     .block-container {
-        padding-top: 1.5rem;
+        padding-top: 1.4rem;
         padding-bottom: 2.5rem;
         max-width: 1280px;
     }
 
-    /* Hero Banner Azul Marino Profundo */
+    /* Hero Banner */
     .hero-banner {
-        background: linear-gradient(135deg, #0A192F 0%, #112240 60%, #1E3A5F 100%);
-        padding: 1.8rem 2.2rem;
+        background: linear-gradient(135deg, #0B132B 0%, #111C33 55%, #162440 100%);
+        padding: 1.75rem 2.1rem;
         border-radius: 14px;
-        color: #FFFFFF;
-        box-shadow: 0 10px 25px rgba(10, 25, 47, 0.18);
-        margin-bottom: 1.4rem;
-        border-bottom: 4px solid #0D9488;
+        border: 1px solid #1E3A5F;
+        border-bottom: 3px solid #38BDF8;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        margin-bottom: 1.3rem;
     }
     .hero-badge {
         display: inline-block;
-        background-color: rgba(13, 148, 136, 0.22);
-        color: #5EEAD4;
-        border: 1px solid rgba(94, 234, 212, 0.4);
+        background-color: rgba(56, 189, 248, 0.14);
+        color: #38BDF8;
+        border: 1px solid rgba(56, 189, 248, 0.35);
         font-size: 0.78rem;
         font-weight: 700;
         padding: 0.25rem 0.75rem;
         border-radius: 999px;
         letter-spacing: 0.04em;
         text-transform: uppercase;
-        margin-bottom: 0.65rem;
+        margin-bottom: 0.6rem;
     }
     .hero-title {
-        font-size: 1.95rem;
+        font-size: 1.9rem;
         font-weight: 800;
         margin: 0;
+        color: #F8FAFC;
         line-height: 1.2;
-        color: #FFFFFF;
     }
     .hero-sub {
-        font-size: 1.0rem;
+        font-size: 0.98rem;
         color: #CBD5E1;
         margin-top: 0.45rem;
         margin-bottom: 0;
     }
 
-    /* Subtítulos explicativos */
-    .tab-subtitle {
-        background-color: #FFFFFF;
-        border-left: 4px solid #0284C7;
-        padding: 0.85rem 1.15rem;
-        border-radius: 8px;
-        color: #334155;
-        font-size: 0.96rem;
-        margin-bottom: 1.2rem;
-        box-shadow: 0 2px 8px rgba(15, 41, 74, 0.05);
+    /* Recuadro de Bienvenida por Pestaña */
+    .welcome-box {
+        background-color: #111C33;
+        border: 1px solid #1E3A5F;
+        border-left: 4px solid #38BDF8;
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.25rem;
+        color: #CBD5E1;
+        font-size: 0.94rem;
+        line-height: 1.5;
+    }
+    .welcome-box b {
+        color: #F8FAFC;
     }
 
-    /* Tarjetas KPI */
+    /* Tarjetas KPI Oscuras */
     .kpi-card {
-        background-color: #FFFFFF;
-        border-left: 4px solid #0F294A;
-        border-radius: 10px;
-        padding: 1.1rem 1.25rem;
-        box-shadow: 0 4px 14px rgba(15, 41, 74, 0.06);
-        margin-bottom: 0.8rem;
+        background-color: #111C33;
+        border: 1px solid #1E3A5F;
+        border-left: 4px solid #38BDF8;
+        border-radius: 12px;
+        padding: 1.1rem 1.2rem;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        margin-bottom: 0.85rem;
         height: 100%;
     }
     .kpi-label {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #64748B;
+        letter-spacing: 0.05em;
+        color: #94A3B8;
         margin-bottom: 0.35rem;
     }
     .kpi-value {
-        font-size: 1.7rem;
+        font-size: 1.68rem;
         font-weight: 800;
-        color: #0A192F;
+        color: #F8FAFC;
         line-height: 1.15;
     }
-    .kpi-delta-ok {
+    .kpi-badge-ok {
         display: inline-block;
-        margin-top: 0.45rem;
-        font-size: 0.8rem;
+        margin-top: 0.5rem;
+        font-size: 0.78rem;
         font-weight: 600;
-        color: #0D9488;
-        background-color: #CCFBF1;
-        padding: 0.15rem 0.55rem;
+        color: #2DD4BF;
+        background-color: rgba(45, 212, 191, 0.14);
+        border: 1px solid rgba(45, 212, 191, 0.3);
+        padding: 0.16rem 0.55rem;
         border-radius: 6px;
     }
-    .kpi-delta-info {
+    .kpi-badge-info {
         display: inline-block;
-        margin-top: 0.45rem;
-        font-size: 0.8rem;
+        margin-top: 0.5rem;
+        font-size: 0.78rem;
         font-weight: 600;
-        color: #0284C7;
-        background-color: #E0F2FE;
-        padding: 0.15rem 0.55rem;
+        color: #38BDF8;
+        background-color: rgba(56, 189, 248, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        padding: 0.16rem 0.55rem;
         border-radius: 6px;
     }
-    .kpi-delta-warn {
+    .kpi-badge-warn {
         display: inline-block;
-        margin-top: 0.45rem;
-        font-size: 0.8rem;
+        margin-top: 0.5rem;
+        font-size: 0.78rem;
         font-weight: 600;
-        color: #B45309;
-        background-color: #FEF3C7;
-        padding: 0.15rem 0.55rem;
+        color: #FBBF24;
+        background-color: rgba(251, 191, 36, 0.14);
+        border: 1px solid rgba(251, 191, 36, 0.3);
+        padding: 0.16rem 0.55rem;
         border-radius: 6px;
     }
 
-    /* Tarjeta de Recomendación Comercial */
+    /* Consejo de Compra */
     .advice-card {
-        background: linear-gradient(90deg, #ECFDF5 0%, #F0FDFA 100%);
-        border: 1px solid #99F6E4;
-        border-left: 5px solid #0D9488;
+        background: linear-gradient(90deg, #0F292E 0%, #111C33 100%);
+        border: 1px solid #1E3A5F;
+        border-left: 5px solid #2DD4BF;
         border-radius: 10px;
         padding: 1.15rem 1.35rem;
         margin-bottom: 1.2rem;
-        color: #0F172A;
+        color: #F8FAFC;
     }
     .advice-title {
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         font-weight: 800;
         text-transform: uppercase;
-        color: #0F766E;
-        letter-spacing: 0.04em;
-        margin-bottom: 0.3rem;
+        color: #2DD4BF;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.35rem;
     }
 
     /* Sello de Datos Verificados */
     .seal-card {
-        background-color: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-top: 4px solid #0D9488;
-        border-radius: 10px;
-        padding: 1.15rem 1.3rem;
-        box-shadow: 0 4px 12px rgba(15, 41, 74, 0.05);
+        background-color: #111C33;
+        border: 1px solid #1E3A5F;
+        border-top: 4px solid #2DD4BF;
+        border-radius: 12px;
+        padding: 1.2rem 1.3rem;
+        color: #CBD5E1;
     }
 
-    /* Estilo de pestañas */
+    /* Tarjetas de Perfil de Producto */
+    .profile-card {
+        background-color: #162440;
+        border: 1px solid #1E3A5F;
+        border-radius: 10px;
+        padding: 1rem 1.15rem;
+        color: #CBD5E1;
+        height: 100%;
+    }
+
+    /* Pestañas en Modo Oscuro */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
-        background-color: #E2E8F0;
+        background-color: #0B132B;
         padding: 6px;
         border-radius: 10px;
+        border: 1px solid #1E3A5F;
     }
     .stTabs [data-baseweb="tab"] {
         height: 44px;
         border-radius: 8px;
         font-weight: 700;
-        color: #334155;
+        color: #94A3B8;
         background-color: transparent;
         padding: 0 18px;
     }
     .stTabs [aria-selected="true"] {
-        background-color: #0A192F !important;
-        color: #FFFFFF !important;
-        box-shadow: 0 2px 6px rgba(10, 25, 47, 0.2);
+        background-color: #162440 !important;
+        color: #38BDF8 !important;
+        border: 1px solid #38BDF8 !important;
     }
 </style>
 """, unsafe_allow_html=True)
 
 
 # -----------------------------------------------------------------------------
-# CARGA DE DATOS REALES (INTACTA DESDE data/oro/ Y data/publicado/)
+# CARGA DE DATOS REALES
 # -----------------------------------------------------------------------------
 @st.cache_data
 def cargar_datos():
@@ -267,7 +288,7 @@ def cargar_datos():
 
 
 def render_kpi(col, label: str, value: str, badge_text: str, badge_type: str = "ok"):
-    cls_badge = f"kpi-delta-{badge_type}"
+    cls_badge = f"kpi-badge-{badge_type}"
     col.markdown(
         f"""
         <div class="kpi-card">
@@ -280,26 +301,41 @@ def render_kpi(col, label: str, value: str, badge_text: str, badge_type: str = "
     )
 
 
+def estilizar_eje_oscuro(ax, fig):
+    """Aplica estilo Dark Navy consistente a cualquier gráfica Matplotlib."""
+    fig.patch.set_facecolor(BG_CARD)
+    ax.set_facecolor(BG_CARD)
+    ax.tick_params(colors=TEXT_MUTED, labelsize=9)
+    ax.xaxis.label.set_color(TEXT_LIGHT)
+    ax.yaxis.label.set_color(TEXT_LIGHT)
+    ax.title.set_color(TEXT_LIGHT)
+    ax.grid(True, linestyle=":", alpha=0.65, color=BG_GRID)
+    for spine in ["top", "right"]:
+        ax.spines[spine].set_visible(False)
+    for spine in ["bottom", "left"]:
+        ax.spines[spine].set_color("#334155")
+
+
 datos = cargar_datos()
 df_oro = datos["oro"]
 df_plata = datos["plata"]
 df_met = datos["metricas"]
 
 # -----------------------------------------------------------------------------
-# ENCABEZADO HERO BANNER
+# HERO BANNER
 # -----------------------------------------------------------------------------
 st.markdown("""
 <div class="hero-banner">
-    <div class="hero-badge">🌊 Inteligencia Comercial Pesquera · Av. Elías Zamora Verduzco (Marimar), Manzanillo</div>
-    <h1 class="hero-title">Observatorio de Precios y Abasto — Pescadería Valencia</h1>
+    <div class="hero-badge">🌊 Inteligencia Comercial Pesquera · Av. Elías Zamora Verduzco, Marimar, Manzanillo</div>
+    <h1 class="hero-title">Pescadería Valencia — Tablero de Precios y Abasto</h1>
     <p class="hero-sub">
-        Monitoreo estratégico de precios frescos, alertas climáticas portuarias y rutas de abasto para Pescadería Valencia (Marimar, Manzanillo, Colima).
+        Herramienta práctica para <b>Angel Montes Valencia</b>: consulta precios reales, anticipa subidas por mal tiempo y planea tus compras con confianza.
     </p>
 </div>
 """, unsafe_allow_html=True)
 
 # -----------------------------------------------------------------------------
-# PESTAÑAS DE NEGOCIO (4 PESTAÑAS INTUITIVAS)
+# 4 PESTAÑAS EN LENGUAJE COTIDIANO
 # -----------------------------------------------------------------------------
 tab1, tab2, tab3, tab4 = st.tabs([
     "🌊 Panorama del Mercado y Rutas",
@@ -312,30 +348,35 @@ tab1, tab2, tab3, tab4 = st.tabs([
 # PESTAÑA 1: PANORAMA DEL MERCADO Y RUTAS
 # =============================================================================
 with tab1:
-    st.markdown(
-        '<div class="tab-subtitle"><b>¿Qué muestra esta sección?</b> Monitoreo en tiempo real de precios actuales en Pescadería Valencia (Marimar, Manzanillo), estado de rutas desde muelles de Manzanillo, granjas de Armería/Tecomán y referencia mayorista en Zapopan.</div>',
-        unsafe_allow_html=True
-    )
+    st.markdown("""
+    <div class="welcome-box">
+        <b>¿Qué vas a encontrar aquí?</b> Los precios más recientes de tus tres productos principales, si el puerto está abierto o con riesgo por mal clima, y el mapa con tus rutas de abasto.<br/>
+        <b>¿Para qué te sirve en tu negocio?</b> Para ver de un vistazo a cómo está el kilo hoy y detectar si algún proveedor o muelle puede retrasarse por oleaje.
+    </div>
+    """, unsafe_allow_html=True)
 
-    # Precios promedio actuales (última semana registrada por especie)
     ult_semana = df_plata.sort_values("periodo_id").groupby("producto_foco").last()
     p_mojarra = ult_semana.loc["Mojarra Fresca Entera", "precio_frecuente_kg"]
     p_huach = ult_semana.loc["Huachinango del Pacífico", "precio_frecuente_kg"]
     p_vela = ult_semana.loc["Filete de Pez Vela", "precio_frecuente_kg"]
 
     riesgo_actual = df_oro.sort_values("mes").iloc[-1]["riesgo_abasto_proyectado"]
-    etiqueta_riesgo = "Estable (Sin Cierres)" if riesgo_actual == "RIESGO_ESTABLE" else "Precaución Climática"
+    etiqueta_riesgo = "Puerto Estable (Sin Cierres)" if riesgo_actual == "RIESGO_ESTABLE" else "Precaución por Clima"
 
     c1, c2, c3, c4 = st.columns(4)
-    render_kpi(c1, "Mojarra Fresca (Última Sem.)", f"${p_mojarra:.2f} /kg", "Abasto acuícola estable", "ok")
-    render_kpi(c2, "Huachinango del Pacífico", f"${p_huach:.2f} /kg", "Sensible a oleaje en costa", "warn")
-    render_kpi(c3, "Filete de Pez Vela", f"${p_vela:.2f} /kg", f"Puerto: {etiqueta_riesgo}", "info")
-    render_kpi(c4, "Registros Verificados", f"{len(df_plata)} sem. / {len(df_oro)} mes.", "100% Auditados · Cero PII", "ok")
+    render_kpi(c1, "Mojarra Fresca (Esta Semana)", f"${p_mojarra:.2f} /kg", "Precio estable todo el año", "ok")
+    render_kpi(c2, "Huachinango del Pacífico", f"${p_huach:.2f} /kg", "Sube si hay oleaje fuerte", "warn")
+    render_kpi(c3, "Filete de Pez Vela", f"${p_vela:.2f} /kg", etiqueta_riesgo, "info")
+    render_kpi(c4, "Registros Revisados", f"{len(df_plata)} semanas", "100% Verificados y Limpios", "ok")
 
-    st.markdown("### 🗺️ Red Real de Abasto hacia Matriz Marimar (Manzanillo – Armería/Tecomán – Zapopan)")
-    st.caption(
-        "Guía rápida: El marcador rojo señala el único punto de venta real (Pescadería Valencia en Av. Elías Zamora Verduzco, Marimar, Manzanillo); "
-        "los marcadores costeros muestran muelles de Manzanillo/Cuyutlán y granjas de Armería/Tecomán; el área sombreada indica vigilancia por mar de fondo y ciclones."
+    st.markdown("### 🗺️ Tus Rutas de Abasto hacia Marimar, Manzanillo")
+    st.markdown(
+        "<p style='color:#CBD5E1; font-size:0.92rem;'>"
+        "<b>Cómo leer este mapa:</b> El <b>carrito rojo</b> es tu pescadería en Av. Elías Zamora Verduzco (Marimar). "
+        "Los <b>puntos azules</b> son muelles (San Pedrito y Cuyutlán) que pueden cerrarse con mal clima; el <b>punto verde</b> son las granjas de Mojarra en Armería/Tecomán (no dependen del mar); "
+        "el <b>punto morado</b> es Zapopan (referencia de precios); y la <b>zona roja sombreada</b> marca el área del mar vigilada por olas altas."
+        "</p>",
+        unsafe_allow_html=True
     )
 
     col_mapa, col_sello = st.columns([2.2, 1.0])
@@ -350,23 +391,22 @@ with tab1:
     with col_sello:
         st.markdown(f"""
         <div class="seal-card">
-            <h4 style="margin-top:0; color:#0A192F;">🛡️ Datos Verificados y Auditados</h4>
-            <p style="font-size:0.9rem; color:#334155;">
-                Cada cifra presentada en este tablero supera tres controles automáticos antes de publicarse:
+            <h4 style="margin-top:0; color:#F8FAFC;">🛡️ Información Confiable y Auditada</h4>
+            <p style="font-size:0.9rem; color:#CBD5E1;">
+                Antes de mostrarte cualquier precio en pantalla, el sistema revisa todo automáticamente:
             </p>
-            <ul style="font-size:0.88rem; color:#334155; padding-left:1.1rem;">
-                <li><b>Filtros de Sanidad:</b> Se bloquean precios negativos, especies ajenas o lecturas climáticas imposibles.</li>
-                <li><b>Cero Datos Personales:</b> Información 100% pública de mercado (SNIIM) y clima (Open-Meteo).</li>
-                <li><b>Huella Digital Única:</b> Cada resumen mensual conserva su código de auditoría (ej. <code>{df_oro['linaje_id'].iloc[0]}</code>).</li>
+            <ul style="font-size:0.88rem; color:#CBD5E1; padding-left:1.1rem;">
+                <li><b>Cero errores de dedo:</b> Si llega un precio negativo o un dato imposible, se bloquea al instante.</li>
+                <li><b>Privacidad total:</b> No guardamos nombres de clientes ni teléfonos; solo precios públicos de mercado y clima.</li>
+                <li><b>Registro seguro:</b> Cada mes tiene un código único de verificación (ej. <code>{df_oro['linaje_id'].iloc[0]}</code>).</li>
             </ul>
-            <p style="font-size:0.82rem; color:#0D9488; font-weight:700; margin-bottom:0;">
-                ✔ Publicado bajo licencia abierta CC BY 4.0
+            <p style="font-size:0.84rem; color:#2DD4BF; font-weight:700; margin-bottom:0;">
+                ✔ Datos públicos listos para consulta comercial
             </p>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown("### 📋 Resumen Mensual de Precios y Riesgo Climático")
-    st.caption("Tabla ejecutiva consolidada por mes y producto para consulta rápida de compras.")
+    st.markdown("### 📋 Resumen de Precios por Mes")
     cols_vista = [
         "mes", "producto_foco", "temporada_dominante", "precio_promedio_kg",
         "precio_min_mensual", "precio_max_mensual", "volumen_total_kg",
@@ -377,11 +417,11 @@ with tab1:
         "producto_foco": "Producto",
         "temporada_dominante": "Temporada",
         "precio_promedio_kg": "Precio Prom. ($/kg)",
-        "precio_min_mensual": "Mínimo ($/kg)",
-        "precio_max_mensual": "Máximo ($/kg)",
-        "volumen_total_kg": "Volumen (kg)",
+        "precio_min_mensual": "Más Barato ($/kg)",
+        "precio_max_mensual": "Más Caro ($/kg)",
+        "volumen_total_kg": "Oferta Total (kg)",
         "dias_totales_cierre_puerto": "Días Puerto Cerrado",
-        "riesgo_abasto_proyectado": "Nivel de Riesgo"
+        "riesgo_abasto_proyectado": "Alerta de Abasto"
     })
     st.dataframe(df_vista, use_container_width=True, hide_index=True)
 
@@ -389,10 +429,12 @@ with tab1:
 # PESTAÑA 2: PRONÓSTICO DE PRECIOS E INVENTARIO
 # =============================================================================
 with tab2:
-    st.markdown(
-        '<div class="tab-subtitle"><b>¿Qué muestra esta sección?</b> Proyección de precios para las próximas semanas con 95% de confianza para decidir cuándo adelantar compras o proteger margen.</div>',
-        unsafe_allow_html=True
-    )
+    st.markdown("""
+    <div class="welcome-box">
+        <b>¿Qué vas a encontrar aquí?</b> Un cálculo de cuánto podría costar cada pescado en las próximas 4 semanas y un rango probable de movimiento.<br/>
+        <b>¿Para qué te sirve en tu negocio?</b> Para decidir si te conviene comprar producto desde hoy para guardar en frío o seguir comprando normal semana a semana.
+    </div>
+    """, unsafe_allow_html=True)
 
     nombres_amigables = {
         "Mojarra Fresca": "Mojarra Fresca Entera",
@@ -400,7 +442,7 @@ with tab2:
         "Filete de Pez Vela": "Filete de Pez Vela"
     }
     seleccion_ui = st.radio(
-        "Selecciona el producto a consultar:",
+        "Elige el pescado que quieres revisar:",
         list(nombres_amigables.keys()),
         horizontal=True
     )
@@ -415,62 +457,62 @@ with tab2:
     precio_proj = float(df_pron_esp["precio_pronosticado_kg"].mean())
     var_pct = ((precio_proj - precio_ult) / precio_ult) * 100.0
 
-    # Tarjeta destacada con Recomendación Comercial
+    consejo_compra = (
+        f"Conviene <b>adelantar compra y asegurar inventario en frío</b>: el precio promedio de {seleccion_ui} podría subir {var_pct:+.1f}% (hasta ~${precio_proj:.2f}/kg) en las próximas 4 semanas."
+        if var_pct > 2.0 else
+        f"Conviene <b>comprar de forma normal semana a semana</b> (sin sobreinventario): el precio de {seleccion_ui} se mantendrá estable alrededor de <b>${precio_proj:.2f}/kg</b> ({var_pct:+.1f}% respecto a la última semana ${precio_ult:.2f}/kg)."
+    )
+
     st.markdown(f"""
     <div class="advice-card">
-        <div class="advice-title">💡 Recomendación Comercial para Don Aurelio Valencia</div>
-        <div style="font-size:1.0rem; font-weight:500;">{diag['recomendacion_negocio']}</div>
+        <div class="advice-title">💡 Consejo de Compra para Angel Montes Valencia: ¿Comprar hoy o esperar?</div>
+        <div style="font-size:1.0rem; line-height:1.45;">{consejo_compra}</div>
     </div>
     """, unsafe_allow_html=True)
 
     k1, k2, k3, k4 = st.columns(4)
-    render_kpi(k1, "Último Precio Registrado", f"${precio_ult:.2f} /kg", "Cierre semanal más reciente", "info")
-    render_kpi(k2, "Promedio Proyectado (30 Días)", f"${precio_proj:.2f} /kg", f"Variación esperada: {var_pct:+.1f}%", "ok" if var_pct <= 2.0 else "warn")
-    render_kpi(k3, "Precisión Histórica", f"{100 - diag['mape_test_pct']:.1f}%", f"Margen de error: ±{diag['mape_test_pct']}%", "ok")
-    render_kpi(k4, "Banda de Confianza", "95%", "Rango esperado en mercado", "info")
+    render_kpi(k1, "Precio de la Última Semana", f"${precio_ult:.2f} /kg", "Dato real más reciente", "info")
+    render_kpi(k2, "Precio Esperado (Próximo Mes)", f"${precio_proj:.2f} /kg", f"Cambio esperado: {var_pct:+.1f}%", "ok" if var_pct <= 2.0 else "warn")
+    render_kpi(k3, "Exactitud de la Proyección", f"{100 - diag['mape_test_pct']:.1f}%", f"Diferencia histórica: ±{diag['mape_test_pct']}%", "ok")
+    render_kpi(k4, "Rango Probable", "Muy Seguro", "Muestra piso y techo esperados", "info")
 
-    # Gráfica limpia Matplotlib (Paleta Azul Marino / Océano / Turquesa)
-    st.markdown(f"#### Evolución Histórica y Proyección a 4 Semanas — {seleccion_ui}")
-    fig, ax = plt.subplots(figsize=(10.5, 4.3), facecolor="white")
-    ax.set_facecolor("white")
+    st.markdown(f"#### Comportamiento Pasado y Precio Esperado — {seleccion_ui}")
+    fig, ax = plt.subplots(figsize=(10.5, 4.3))
+    estilizar_eje_oscuro(ax, fig)
 
     fechas_h = pd.to_datetime(sub_hist["fecha_inicio_semana"])
     precios_h = sub_hist["precio_frecuente_kg"].values
     fechas_f = pd.to_datetime(df_pron_esp["fecha_proyectada"])
     precios_f = df_pron_esp["precio_pronosticado_kg"].values
 
-    ax.plot(fechas_h, precios_h, color=NAVY_DARK, linewidth=2.3, marker="o", markersize=4, label="Precio Histórico Real")
-    # Conectar último punto real con primer pronóstico
+    ax.plot(fechas_h, precios_h, color=CYAN_ACCENT, linewidth=2.4, marker="o", markersize=4, label="Lo que costó cada semana (Real)")
     fechas_conn = pd.concat([fechas_h.iloc[-1:], fechas_f])
     precios_conn = np.concatenate([[precios_h[-1]], precios_f])
-    ax.plot(fechas_conn, precios_conn, color=CYAN_ACCENT, linewidth=2.5, linestyle="--", marker="s", markersize=5, label="Pronóstico a 30 días")
+    ax.plot(fechas_conn, precios_conn, color=AMBER_ACCENT, linewidth=2.6, linestyle="--", marker="s", markersize=5, label="Lo que esperamos que cueste (Pronóstico)")
     ax.fill_between(
         fechas_f,
         df_pron_esp["ic_95_inferior_kg"],
         df_pron_esp["ic_95_superior_kg"],
-        color=CYAN_ACCENT, alpha=0.18, label="Banda de Confianza 95%"
+        color=TEAL_ACCENT, alpha=0.22, label="Rango probable de movimiento"
     )
-    ax.axvline(fechas_h.iloc[-1], color="#94A3B8", linestyle=":", linewidth=1.2)
-    ax.set_ylabel("Precio ($ MXN / kg)", fontsize=10, fontweight="bold", color=NAVY_DARK)
-    ax.set_xlabel("Fecha", fontsize=10, fontweight="bold", color=NAVY_DARK)
-    ax.grid(True, linestyle=":", alpha=0.45, color="#CBD5E1")
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0")
+    ax.axvline(fechas_h.iloc[-1], color="#64748B", linestyle=":", linewidth=1.3)
+    ax.set_ylabel("Precio ($ MXN por kilo)", fontsize=10, fontweight="bold")
+    ax.set_xlabel("Fecha", fontsize=10, fontweight="bold")
+    leg = ax.legend(loc="upper left", frameon=True, facecolor="#0B132B", edgecolor="#1E3A5F", labelcolor=TEXT_LIGHT)
     plt.tight_layout()
     st.pyplot(fig, use_container_width=True)
     plt.close("all")
 
-    st.markdown("#### Detalle Semanal Proyectado")
+    st.markdown("#### Precios Esperados Semana por Semana")
     df_pron_vista = df_pron_esp[["fecha_proyectada", "precio_pronosticado_kg", "ic_95_inferior_kg", "ic_95_superior_kg"]].rename(columns={
-        "fecha_proyectada": "Semana Proyectada",
+        "fecha_proyectada": "Semana",
         "precio_pronosticado_kg": "Precio Esperado ($/kg)",
-        "ic_95_inferior_kg": "Mínimo Esperado 95% ($/kg)",
-        "ic_95_superior_kg": "Máximo Esperado 95% ($/kg)"
+        "ic_95_inferior_kg": "Si baja mucho ($/kg)",
+        "ic_95_superior_kg": "Si sube mucho ($/kg)"
     })
     st.dataframe(df_pron_vista, use_container_width=True, hide_index=True)
 
-    with st.expander("Ver detalle técnico y precisión de modelos"):
+    with st.expander("Ver detalles técnicos y precisión estadística"):
         st.markdown(
             f"**Modelo seleccionado automáticamente:** `{diag['modelo_ganador']}` | "
             f"**Descomposición:** `{diag['descomposicion_recomendada']}` | "
@@ -483,51 +525,75 @@ with tab2:
 # PESTAÑA 3: MAPA DE RIESGO POR PRODUCTO
 # =============================================================================
 with tab3:
+    st.markdown("""
+    <div class="welcome-box">
+        <b>¿Qué vas a encontrar aquí?</b> Una comparación visual que separa qué pescados son tranquilos todo el año y cuáles sufren más cuando hay tormentas o puerto cerrado.<br/>
+        <b>¿Para qué te sirve en tu negocio?</b> Para saber qué producto te da estabilidad en mostrador y en cuáles debes tener proveedor de respaldo en temporada de lluvias.
+    </div>
+    """, unsafe_allow_html=True)
+
+    p1, p2, p3 = st.columns(3)
+    p1.markdown("""
+    <div class="profile-card" style="border-left: 4px solid #2DD4BF;">
+        <h4 style="margin-top:0; color:#2DD4BF;">🐟 Mojarra Fresca (Riesgo Bajo)</h4>
+        <p style="font-size:0.9rem; margin-bottom:0;">
+            Viene de granjas de agua dulce en Armería y Tecomán. <b>No depende de si el mar está picado</b>, así que su precio y abasto se mantienen parejos todo el año.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+    p2.markdown("""
+    <div class="profile-card" style="border-left: 4px solid #38BDF8;">
+        <h4 style="margin-top:0; color:#38BDF8;">⛵ Filete de Pez Vela (Riesgo Medio-Alto)</h4>
+        <p style="font-size:0.9rem; margin-bottom:0;">
+            Pesca de altura que entra por Manzanillo. Cuando suben el viento y las olas entre septiembre y octubre, <b>baja la captura y el precio sube</b>.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+    p3.markdown("""
+    <div class="profile-card" style="border-left: 4px solid #FBBF24;">
+        <h4 style="margin-top:0; color:#FBBF24;">🌊 Huachinango del Pacífico (Riesgo Alto)</h4>
+        <p style="font-size:0.9rem; margin-bottom:0;">
+            Es el pescado más sensible al cierre de puerto para lanchas en San Pedrito y Cuyutlán. <b>Es el primero que escasea y brinca de precio</b> con el mal clima.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("#### ¿Cómo leer este mapa de comportamiento?")
     st.markdown(
-        '<div class="tab-subtitle"><b>¿Qué muestra esta sección?</b> Comparación integral de qué especies son estables y cuáles sufren mayor impacto por clima marítimo, flete y volatilidad.</div>',
+        "<p style='color:#CBD5E1; font-size:0.92rem;'>"
+        "• <b>Hacia la derecha (→):</b> El pescado sufre más impacto por mal tiempo, olas altas y retrasos en puerto.<br/>"
+        "• <b>Hacia arriba (↑):</b> El producto tiene mayor precio por kilo o cambia más de escala según la temporada."
+        "</p>",
         unsafe_allow_html=True
     )
 
-    p1, p2, p3 = st.columns(3)
-    render_kpi(p1, "Mojarra Fresca Entera", "Riesgo Bajo", "Cultivo acuícola · Precio estable todo el año", "ok")
-    render_kpi(p2, "Filete de Pez Vela", "Riesgo Medio-Alto", "Pesca de altura · Sensible a oleaje en sep-oct", "warn")
-    render_kpi(p3, "Huachinango del Pacífico", "Riesgo Alto", "Pesca ribereña · Mayor volatilidad y cierres", "warn")
-
-    st.markdown("#### Mapa de Posicionamiento Comercial y Exposición al Clima")
-    st.caption(
-        "Lectura rápida: Hacia la derecha aumenta el estrés por mal clima y cierres de puerto; hacia arriba aumenta la diferenciación por precio y escala de volumen."
-    )
-
     df_pca = datos["pca"]
-    fig_pca, ax_pca = plt.subplots(figsize=(10, 4.6), facecolor="white")
-    ax_pca.set_facecolor("white")
+    fig_pca, ax_pca = plt.subplots(figsize=(10, 4.5))
+    estilizar_eje_oscuro(ax_pca, fig_pca)
 
     paleta_esp = {
-        "Mojarra Fresca Entera": (TEAL_OK, "o"),
-        "Filete de Pez Vela": (OCEAN_BLUE, "s"),
-        "Huachinango del Pacífico": (NAVY_DARK, "^")
+        "Mojarra Fresca Entera": (TEAL_ACCENT, "o"),
+        "Filete de Pez Vela": (CYAN_ACCENT, "s"),
+        "Huachinango del Pacífico": (AMBER_ACCENT, "^")
     }
     for esp, (col, mk) in paleta_esp.items():
         sub_p = df_pca[df_pca["producto_foco"] == esp]
         ax_pca.scatter(
             sub_p["PC1"], sub_p["PC2"],
-            c=col, marker=mk, s=95, alpha=0.88, edgecolors="white", linewidth=1.0, label=esp
+            c=col, marker=mk, s=105, alpha=0.92, edgecolors="#070D19", linewidth=1.0, label=esp
         )
 
-    ax_pca.axhline(0, color="#CBD5E1", linewidth=1.1, linestyle="--")
-    ax_pca.axvline(0, color="#CBD5E1", linewidth=1.1, linestyle="--")
-    ax_pca.set_xlabel("Estrés Climático, Oleaje y Riesgo de Desabasto  →", fontsize=10, fontweight="bold", color=NAVY_DARK)
-    ax_pca.set_ylabel("Segmento de Precio y Escala de Volumen  →", fontsize=10, fontweight="bold", color=NAVY_DARK)
-    ax_pca.set_title("Perfiles Mensuales por Producto (Separación Clara de Comportamiento)", fontsize=11.5, fontweight="bold", color=NAVY_DARK)
-    ax_pca.grid(True, linestyle=":", alpha=0.45, color="#CBD5E1")
-    ax_pca.spines["top"].set_visible(False)
-    ax_pca.spines["right"].set_visible(False)
-    ax_pca.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0", loc="best")
+    ax_pca.axhline(0, color="#475569", linewidth=1.1, linestyle="--")
+    ax_pca.axvline(0, color="#475569", linewidth=1.1, linestyle="--")
+    ax_pca.set_xlabel("Impacto del Mal Tiempo y Cierres de Puerto  →", fontsize=10, fontweight="bold")
+    ax_pca.set_ylabel("Nivel de Precio y Volumen de Oferta  →", fontsize=10, fontweight="bold")
+    ax_pca.set_title("Mapa de Riesgo por Especie (Cada punto es un mes observado)", fontsize=11.5, fontweight="bold")
+    ax_pca.legend(frameon=True, facecolor="#0B132B", edgecolor="#1E3A5F", labelcolor=TEXT_LIGHT, loc="best")
     plt.tight_layout()
     st.pyplot(fig_pca, use_container_width=True)
     plt.close("all")
 
-    with st.expander("Ver respaldo estadístico multivariado (PCA y MANOVA)"):
+    with st.expander("Ver respaldo estadístico avanzado"):
         res_e3 = datos["res_e3"]
         man = res_e3["manova"]["estadisticos_multivariados"]
         norm = res_e3["normalidad_multivariada"]
@@ -545,54 +611,56 @@ with tab3:
 # PESTAÑA 4: RENDIMIENTO Y CONFIABILIDAD DEL SISTEMA
 # =============================================================================
 with tab4:
-    st.markdown(
-        '<div class="tab-subtitle"><b>¿Qué muestra esta sección?</b> Cómo garantizamos que la plataforma procese información rápido, sin errores y esté disponible cuando el negocio la necesita.</div>',
-        unsafe_allow_html=True
-    )
+    st.markdown("""
+    <div class="welcome-box">
+        <b>¿Qué vas a encontrar aquí?</b> Cómo el sistema revisa los datos automáticamente para frenar errores antes de que los veas, y qué tan rápido trabaja hoy.<br/>
+        <b>¿Para qué te sirve en tu negocio?</b> Para tener la tranquilidad de que el tablero siempre está disponible, cuesta $0 en servidores y nunca mezcla datos falsos en tus promedios.
+    </div>
+    """, unsafe_allow_html=True)
 
     fila_tot = df_met[df_met["modulo"] == "TOTAL_PIPELINE_E3"].iloc[0]
     df_cuar = datos["cuarentena"]
 
     r1, r2, r3, r4 = st.columns(4)
-    render_kpi(r1, "Ahorro de Memoria RAM", f"{fila_tot['reduccion_ram_pct']:.1f}%", f"{fila_tot['ram_pico_despues_kb']:.0f} KB pico actual", "ok")
-    render_kpi(r2, "Velocidad Total del Flujo", f"{fila_tot['tiempo_despues_s']:.2f} seg", f"{fila_tot['mejora_tiempo_pct']:+.1f}% más rápido", "ok")
-    render_kpi(r3, "Datos Erróneos Bloqueados", f"{len(df_cuar)} casos", "0 fallos en tablero público", "info")
-    render_kpi(r4, "Costo de Servidores", "$0 MXN", "Operación automática semanal", "ok")
+    render_kpi(r1, "Ahorro de Memoria", f"{fila_tot['reduccion_ram_pct']:.1f}%", "Sistema más ligero y ágil", "ok")
+    render_kpi(r2, "Tiempo de Actualización", f"{fila_tot['tiempo_despues_s']:.2f} seg", f"{fila_tot['mejora_tiempo_pct']:+.1f}% más rápido", "ok")
+    render_kpi(r3, "Errores Detenidos", f"{len(df_cuar)} casos", "Aislados antes de publicar", "info")
+    render_kpi(r4, "Costo de Operación", "$0 MXN", "Actualización automática semanal", "ok")
 
-    col_perf, col_cuar = st.columns([1.25, 1.0])
+    col_perf, col_cuar = st.columns([1.2, 1.0])
     with col_perf:
-        st.markdown("#### Comparativa de Consumo de Memoria (Antes vs. Optimizado)")
+        st.markdown("#### Mejora de Eficiencia: Versión Inicial vs. Versión Actual")
         df_mod = df_met[df_met["modulo"] != "TOTAL_PIPELINE_E3"].copy()
-        etiquetas_mod = ["Captura Inicial", "Limpieza y Calidad", "Mapa y Rutas", "Auditoría SHA-256"]
+        etiquetas_mod = ["Captura de Datos", "Limpieza y Filtros", "Mapa y Rutas", "Auditoría Segura"]
 
-        fig_perf, ax_perf = plt.subplots(figsize=(7.2, 3.9), facecolor="white")
-        ax_perf.set_facecolor("white")
+        fig_perf, ax_perf = plt.subplots(figsize=(7.2, 3.9))
+        estilizar_eje_oscuro(ax_perf, fig_perf)
         x = np.arange(len(etiquetas_mod))
         w = 0.36
-        ax_perf.bar(x - w/2, df_mod["ram_pico_antes_kb"], width=w, color="#94A3B8", label="Versión Inicial (KB)")
-        ax_perf.bar(x + w/2, df_mod["ram_pico_despues_kb"], width=w, color=NAVY_DARK, label="Versión Optimizada (KB)")
+        ax_perf.bar(x - w/2, df_mod["ram_pico_antes_kb"], width=w, color="#475569", label="Antes (Versión inicial)")
+        ax_perf.bar(x + w/2, df_mod["ram_pico_despues_kb"], width=w, color=CYAN_ACCENT, label="Hoy (Optimizado)")
         ax_perf.set_xticks(x)
-        ax_perf.set_xticklabels(etiquetas_mod, fontsize=9, fontweight="bold", color=NAVY_DARK)
-        ax_perf.set_ylabel("Memoria Pico (KB)", fontsize=9.5, fontweight="bold", color=NAVY_DARK)
-        ax_perf.grid(True, axis="y", linestyle=":", alpha=0.5, color="#CBD5E1")
-        ax_perf.spines["top"].set_visible(False)
-        ax_perf.spines["right"].set_visible(False)
-        ax_perf.legend(frameon=True, facecolor="white", edgecolor="#E2E8F0")
+        ax_perf.set_xticklabels(etiquetas_mod, fontsize=9, fontweight="bold")
+        ax_perf.set_ylabel("Uso de Memoria (KB)", fontsize=9.5, fontweight="bold")
+        ax_perf.legend(frameon=True, facecolor="#0B132B", edgecolor="#1E3A5F", labelcolor=TEXT_LIGHT)
         plt.tight_layout()
         st.pyplot(fig_perf, use_container_width=True)
         plt.close("all")
 
     with col_cuar:
-        st.markdown("#### 🛡️ Cuarentena Automática de Datos Erróneos")
-        st.caption("Ejemplos reales de registros defectuosos detenidos antes de afectar los promedios o pronósticos:")
+        st.markdown("#### 🛡️ Filtro Automático de Datos Erróneos")
+        st.markdown(
+            "<p style='color:#CBD5E1; font-size:0.88rem;'>Ejemplos reales de datos incorrectos que el sistema detectó y bloqueó para no arruinar tus cálculos:</p>",
+            unsafe_allow_html=True
+        )
         df_cuar_vista = df_cuar[["periodo_id", "producto_foco", "motivo_rechazo"]].rename(columns={
             "periodo_id": "ID",
             "producto_foco": "Producto",
-            "motivo_rechazo": "Motivo de Bloqueo Automático"
+            "motivo_rechazo": "¿Por qué se bloqueó?"
         })
         st.dataframe(df_cuar_vista, use_container_width=True, hide_index=True)
 
-    with st.expander("Ver diseño experimental y métricas técnicas"):
+    with st.expander("Ver pruebas técnicas de rendimiento"):
         res_e2 = datos["res_e2"]
         opt = res_e2["experimento_2_3"]["combinacion_optima"]
         sup = res_e2["experimento_2_3"]["supuestos_residuos"]

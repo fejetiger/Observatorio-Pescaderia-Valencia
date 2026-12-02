@@ -11,7 +11,7 @@
 
 ### [0:00 – 1:00] Gancho y Contexto del Cliente (Pescadería Valencia)
 > **Diapositiva 1 — Portada y Problema Real**
-- **Texto clave:** *"Imaginen administrar una pescadería en Colima o Manzanillo. En septiembre y octubre llegan los huracanes, Capitanía cierra el puerto de San Pedrito y el huachinango desaparece o se dispara de precio de un día para otro. Luego, en Semana Santa, la demanda explota. Don Aurelio Valencia, dueño de Pescadería Valencia, compraba a ciegas entre la volatilidad del mercado y el clima."*
+- **Texto clave:** *"Imaginen administrar una pescadería en Colima o Manzanillo. En septiembre y octubre llegan los huracanes, Capitanía cierra el puerto de San Pedrito y el huachinango desaparece o se dispara de precio de un día para otro. Luego, en Semana Santa, la demanda explota. Angel Montes Valencia, dueño de Pescadería Valencia, compraba a ciegas entre la volatilidad del mercado y el clima."*
 - **Transición:** *"Para resolver esto diseñamos un Observatorio de Precios y Disponibilidad bajo arquitectura Medallion, respondiendo tres preguntas que todo cliente se hace antes de confiar en los datos."*
 
 ### [1:00 – 2:15] Pregunta 1: ¿De dónde salen los datos?

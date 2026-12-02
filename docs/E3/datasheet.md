@@ -21,7 +21,7 @@ El conjunto de datos curado permite:
 3. **Comparación Estacional Multivariada (E3):** Contrastar la estabilidad de oferta y precios entre temporada regular, temporada alta (Cuaresma) y temporada crítica de ciclones.
 
 ### 1.2 ¿Quién creó el dataset y en nombre de qué entidad?
-El dataset fue diseñado, recolectado, validado, optimizado y curado por **Felipe Sandoval** en el marco del proyecto académico-aplicado *Trusted Data Lab*, con patrocinio conceptual y validación de dominio del propietario de **Pescadería Valencia** (Don Aurelio Valencia).
+El dataset fue diseñado, recolectado, validado, optimizado y curado por **Felipe Sandoval** en el marco del proyecto académico-aplicado *Trusted Data Lab*, con patrocinio conceptual y validación de dominio del propietario de **Pescadería Valencia** (Angel Montes Valencia).
 
 ---
 

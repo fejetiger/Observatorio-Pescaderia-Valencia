@@ -16,7 +16,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_099d0db2511736062578ddf937b86ba1 {
+                #map_b3dd4c0dff599735a6c03afe055f4a2c {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -291,14 +291,14 @@
 <body>
     
     
-            <div class="folium-map" id="map_099d0db2511736062578ddf937b86ba1" ></div>
+            <div class="folium-map" id="map_b3dd4c0dff599735a6c03afe055f4a2c" ></div>
         
 </body>
 <script>
     
     
-            var map_099d0db2511736062578ddf937b86ba1 = L.map(
-                "map_099d0db2511736062578ddf937b86ba1",
+            var map_b3dd4c0dff599735a6c03afe055f4a2c = L.map(
+                "map_b3dd4c0dff599735a6c03afe055f4a2c",
                 {
                     center: [19.12, -104.0],
                     crs: L.CRS.EPSG3857,
@@ -310,13 +310,13 @@
 
                 }
             );
-            L.control.scale().addTo(map_099d0db2511736062578ddf937b86ba1);
+            L.control.scale().addTo(map_b3dd4c0dff599735a6c03afe055f4a2c);
 
             
 
         
     
-            var tile_layer_28cab287759073e908cb13706f8fc46f = L.tileLayer(
+            var tile_layer_38aa513aea406badb718f3a78e3c42b0 = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -333,17 +333,17 @@
             );
         
     
-            tile_layer_28cab287759073e908cb13706f8fc46f.addTo(map_099d0db2511736062578ddf937b86ba1);
+            tile_layer_38aa513aea406badb718f3a78e3c42b0.addTo(map_b3dd4c0dff599735a6c03afe055f4a2c);
         
     
-        function geo_json_97b2fa04f300aacc22f7fa25fba2f912_styler(feature) {
+        function geo_json_de0091ab60e92da2587848e86ae3672f_styler(feature) {
             switch(feature.id) {
                 default:
                     return {"color": "#cc0000", "dashArray": "6, 6", "fillColor": "#ff4444", "fillOpacity": 0.25, "weight": 2};
             }
         }
 
-        function geo_json_97b2fa04f300aacc22f7fa25fba2f912_onEachFeature(feature, layer) {
+        function geo_json_de0091ab60e92da2587848e86ae3672f_onEachFeature(feature, layer) {
             (function propagate(parent){
                 if (typeof parent.eachLayer !== "function") {return;}
                 parent.eachLayer(function (child) {
@@ -355,23 +355,23 @@
             layer.on({
             });
         };
-        var geo_json_97b2fa04f300aacc22f7fa25fba2f912 = L.geoJson(null, {
-                onEachFeature: geo_json_97b2fa04f300aacc22f7fa25fba2f912_onEachFeature,
+        var geo_json_de0091ab60e92da2587848e86ae3672f = L.geoJson(null, {
+                onEachFeature: geo_json_de0091ab60e92da2587848e86ae3672f_onEachFeature,
             
-                style: geo_json_97b2fa04f300aacc22f7fa25fba2f912_styler,
+                style: geo_json_de0091ab60e92da2587848e86ae3672f_styler,
             ...{
 }
         });
 
-        function geo_json_97b2fa04f300aacc22f7fa25fba2f912_add (data) {
-            geo_json_97b2fa04f300aacc22f7fa25fba2f912
+        function geo_json_de0091ab60e92da2587848e86ae3672f_add (data) {
+            geo_json_de0091ab60e92da2587848e86ae3672f
                 .addData(data);
         }
-            geo_json_97b2fa04f300aacc22f7fa25fba2f912_add({"bbox": [-104.55, 18.75, -104.1, 19.15], "features": [{"bbox": [-104.55, 18.75, -104.1, 19.15], "geometry": {"coordinates": [[[-104.55, 18.95], [-104.2, 18.75], [-104.1, 18.9], [-104.28, 19.15], [-104.48, 19.12], [-104.55, 18.95]]], "type": "Polygon"}, "id": "0", "properties": {"descripcion": "\u00c1rea de exclusi\u00f3n de pangas y embarcaciones menores durante alertas meteorol\u00f3gicas.", "fuente_oficial": "SEMAR / Capitan\u00eda de Puerto de Manzanillo", "nombre": "Zona Mar\u00edtima Litoral Manzanillo - Cuyutl\u00e1n", "tipo_riesgo": "MAR_DE_FONDO_CICLONES", "zona_id": "ZONA-ALERTA-01"}, "type": "Feature"}], "type": "FeatureCollection"});
+            geo_json_de0091ab60e92da2587848e86ae3672f_add({"bbox": [-104.55, 18.75, -104.1, 19.15], "features": [{"bbox": [-104.55, 18.75, -104.1, 19.15], "geometry": {"coordinates": [[[-104.55, 18.95], [-104.2, 18.75], [-104.1, 18.9], [-104.28, 19.15], [-104.48, 19.12], [-104.55, 18.95]]], "type": "Polygon"}, "id": "0", "properties": {"descripcion": "\u00c1rea de exclusi\u00f3n de pangas y embarcaciones menores durante alertas meteorol\u00f3gicas.", "fuente_oficial": "SEMAR / Capitan\u00eda de Puerto de Manzanillo", "nombre": "Zona Mar\u00edtima Litoral Manzanillo - Cuyutl\u00e1n", "tipo_riesgo": "MAR_DE_FONDO_CICLONES", "zona_id": "ZONA-ALERTA-01"}, "type": "Feature"}], "type": "FeatureCollection"});
 
         
     
-    geo_json_97b2fa04f300aacc22f7fa25fba2f912.bindTooltip(
+    geo_json_de0091ab60e92da2587848e86ae3672f.bindTooltip(
     function(layer){
     let div = L.DomUtil.create('div');
     
@@ -406,22 +406,22 @@
 });
                      
     
-            geo_json_97b2fa04f300aacc22f7fa25fba2f912.addTo(map_099d0db2511736062578ddf937b86ba1);
+            geo_json_de0091ab60e92da2587848e86ae3672f.addTo(map_b3dd4c0dff599735a6c03afe055f4a2c);
         
     
-            var feature_group_606025a277b93cd89ae79010da382f93 = L.featureGroup(
+            var feature_group_e60edc54e462e02c630073d1f7ed37f8 = L.featureGroup(
                 {
 }
             );
         
     
-            var poly_line_23708644005655733ca707a7f53476db = L.polyline(
+            var poly_line_999eaf6449347572e9f3db6708976d46 = L.polyline(
                 [[19.0522, -104.3158], [19.1158, -104.3312]],
                 {"bubblingMouseEvents": true, "color": "#d95f02", "dashArray": "5, 10", "dashOffset": null, "fill": false, "fillColor": "#d95f02", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 3}
-            ).addTo(feature_group_606025a277b93cd89ae79010da382f93);
+            ).addTo(feature_group_e60edc54e462e02c630073d1f7ed37f8);
         
     
-            poly_line_23708644005655733ca707a7f53476db.bindTooltip(
+            poly_line_999eaf6449347572e9f3db6708976d46.bindTooltip(
                 `<div>
                      <b>Ruta:</b> Muelle Pesquero San Pedrito / Centro (Manzanillo) &rarr; Matriz<br/><b>Distancia:</b> 7.25 km (0.25 hrs)<br/><b>Carga:</b> Huachinango del Pacífico / Pez Vela
                  </div>`,
@@ -431,13 +431,13 @@
             );
         
     
-            var poly_line_2ad45cc14809f553312fb0bb8b781307 = L.polyline(
+            var poly_line_07d1a75996a690de3eaa1585098368b0 = L.polyline(
                 [[18.9667, -104.1667], [19.1158, -104.3312]],
                 {"bubblingMouseEvents": true, "color": "#e6ab02", "dashArray": "5, 10", "dashOffset": null, "fill": false, "fillColor": "#e6ab02", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 3}
-            ).addTo(feature_group_606025a277b93cd89ae79010da382f93);
+            ).addTo(feature_group_e60edc54e462e02c630073d1f7ed37f8);
         
     
-            poly_line_2ad45cc14809f553312fb0bb8b781307.bindTooltip(
+            poly_line_07d1a75996a690de3eaa1585098368b0.bindTooltip(
                 `<div>
                      <b>Ruta:</b> Cooperativa Pesquera de Cuyutlán (Armería) &rarr; Matriz<br/><b>Distancia:</b> 23.95 km (0.58 hrs)<br/><b>Carga:</b> Mojarra / Lisa / Robalo
                  </div>`,
@@ -447,13 +447,13 @@
             );
         
     
-            var poly_line_6220960316954fb4a3ecdb3f8477026c = L.polyline(
+            var poly_line_de20dfdcf9270ce67bcee0df2f9e7827 = L.polyline(
                 [[18.92, -103.88], [19.1158, -104.3312]],
                 {"bubblingMouseEvents": true, "color": "#1b9e77", "dashArray": "5, 10", "dashOffset": null, "fill": false, "fillColor": "#1b9e77", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 3}
-            ).addTo(feature_group_606025a277b93cd89ae79010da382f93);
+            ).addTo(feature_group_e60edc54e462e02c630073d1f7ed37f8);
         
     
-            poly_line_6220960316954fb4a3ecdb3f8477026c.bindTooltip(
+            poly_line_de20dfdcf9270ce67bcee0df2f9e7827.bindTooltip(
                 `<div>
                      <b>Ruta:</b> Granjas Acuícolas de Armería / Tecomán &rarr; Matriz<br/><b>Distancia:</b> 52.19 km (0.85 hrs)<br/><b>Carga:</b> Mojarra Tilapia Fresca
                  </div>`,
@@ -463,13 +463,13 @@
             );
         
     
-            var poly_line_de6fec4a867b5bf68e7d6fcf7fc663bf = L.polyline(
+            var poly_line_10ac1025c3c7f728e2ea25bd04f4c243 = L.polyline(
                 [[20.7233, -103.385], [19.1158, -104.3312]],
                 {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": "5, 10", "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 3}
-            ).addTo(feature_group_606025a277b93cd89ae79010da382f93);
+            ).addTo(feature_group_e60edc54e462e02c630073d1f7ed37f8);
         
     
-            poly_line_de6fec4a867b5bf68e7d6fcf7fc663bf.bindTooltip(
+            poly_line_10ac1025c3c7f728e2ea25bd04f4c243.bindTooltip(
                 `<div>
                      <b>Ruta:</b> Mercado del Mar de Zapopan (Jalisco) &rarr; Matriz<br/><b>Distancia:</b> 204.29 km (3.8 hrs)<br/><b>Carga:</b> Mojarra / Huachinango / Mariscos Nacionales
                  </div>`,
@@ -479,23 +479,23 @@
             );
         
     
-            feature_group_606025a277b93cd89ae79010da382f93.addTo(map_099d0db2511736062578ddf937b86ba1);
+            feature_group_e60edc54e462e02c630073d1f7ed37f8.addTo(map_b3dd4c0dff599735a6c03afe055f4a2c);
         
     
-            var feature_group_f59c4482c92bb2830aeff350f21d9a80 = L.featureGroup(
+            var feature_group_5fe8d239b61b3b202cb9b036213ae333 = L.featureGroup(
                 {
 }
             );
         
     
-            var marker_e686007c35bf1d7d3abda4ceb20d27ce = L.marker(
+            var marker_627f6f9d8af25988e55b4c0c7a32ac4e = L.marker(
                 [19.1158, -104.3312],
                 {
 }
-            ).addTo(feature_group_f59c4482c92bb2830aeff350f21d9a80);
+            ).addTo(feature_group_5fe8d239b61b3b202cb9b036213ae333);
         
     
-            var icon_f5181b066b7fb3584f1e95b111fd9f07 = L.AwesomeMarkers.icon(
+            var icon_841524c3e16f740fd5af704d32b0aa4f = L.AwesomeMarkers.icon(
                 {
   "markerColor": "red",
   "iconColor": "white",
@@ -506,24 +506,24 @@
             );
         
     
-        var popup_c17a0c5c41cbecaf526c53a32820b2b3 = L.popup({
+        var popup_25056016fdd792951dec3911baebe4b4 = L.popup({
   "maxWidth": 300,
 });
 
         
             
-                var html_a83f1c4e6a509a8e3c26b757b835cf7b = $(`<div id="html_a83f1c4e6a509a8e3c26b757b835cf7b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Pescadería Valencia (Matriz Marimar)             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Comercio Minorista / Conservación en Frío</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Manzanillo (Marimar / Valle de las Garzas), Colima</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Mojarra / Huachinango / Pez Vela</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>8.5 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>0.0 km</b> (0.0 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: green; font-weight: bold;">BAJA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Único punto de venta comercial real en Av. Elías Zamora Verduzco, Marimar, Manzanillo, Colima. Venta directa al mostrador y conservación en frío.             </p>         </div>         </div>`)[0];
-                popup_c17a0c5c41cbecaf526c53a32820b2b3.setContent(html_a83f1c4e6a509a8e3c26b757b835cf7b);
+                var html_54609a2d6f4860bc20e6140f4fefc451 = $(`<div id="html_54609a2d6f4860bc20e6140f4fefc451" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Pescadería Valencia (Matriz Marimar)             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Comercio Minorista / Conservación en Frío</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Manzanillo (Marimar / Valle de las Garzas), Colima</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Mojarra / Huachinango / Pez Vela</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>8.5 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>0.0 km</b> (0.0 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: green; font-weight: bold;">BAJA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Único punto de venta comercial real en Av. Elías Zamora Verduzco, Marimar, Manzanillo, Colima. Venta directa al mostrador y conservación en frío.             </p>         </div>         </div>`)[0];
+                popup_25056016fdd792951dec3911baebe4b4.setContent(html_54609a2d6f4860bc20e6140f4fefc451);
             
         
 
-        marker_e686007c35bf1d7d3abda4ceb20d27ce.bindPopup(popup_c17a0c5c41cbecaf526c53a32820b2b3)
+        marker_627f6f9d8af25988e55b4c0c7a32ac4e.bindPopup(popup_25056016fdd792951dec3911baebe4b4)
         ;
 
         
     
     
-            marker_e686007c35bf1d7d3abda4ceb20d27ce.bindTooltip(
+            marker_627f6f9d8af25988e55b4c0c7a32ac4e.bindTooltip(
                 `<div>
                      Pescadería Valencia (Matriz Marimar) (Comercio Minorista / Conservación en Frío)
                  </div>`,
@@ -534,7 +534,7 @@
         
     
                 {
-                    const element = marker_e686007c35bf1d7d3abda4ceb20d27ce.getElement();
+                    const element = marker_627f6f9d8af25988e55b4c0c7a32ac4e.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -542,17 +542,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_e686007c35bf1d7d3abda4ceb20d27ce.setIcon(icon_f5181b066b7fb3584f1e95b111fd9f07);
+                marker_627f6f9d8af25988e55b4c0c7a32ac4e.setIcon(icon_841524c3e16f740fd5af704d32b0aa4f);
             
     
-            var marker_1fd1d7c76253834b6255749c3599aad4 = L.marker(
+            var marker_69fed33e7ee9073a9184b05a5180b037 = L.marker(
                 [19.0522, -104.3158],
                 {
 }
-            ).addTo(feature_group_f59c4482c92bb2830aeff350f21d9a80);
+            ).addTo(feature_group_5fe8d239b61b3b202cb9b036213ae333);
         
     
-            var icon_e69febb93d9254aa82482f03d98da2a9 = L.AwesomeMarkers.icon(
+            var icon_5bc06beb990ee46b27b068440de1a2f1 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -563,24 +563,24 @@
             );
         
     
-        var popup_078ff8ad5ec4b8d10848efae6770fe8c = L.popup({
+        var popup_2c90f4e29301ce0c018d3b8cbe616b18 = L.popup({
   "maxWidth": 300,
 });
 
         
             
-                var html_4362281aee94673d89cc80c926e89ed0 = $(`<div id="html_4362281aee94673d89cc80c926e89ed0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Muelle Pesquero San Pedrito / Centro (Manzanillo)             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Pesca Ribereña y Altura</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Manzanillo, Colima</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Huachinango del Pacífico / Pez Vela</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>15.0 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>7.25 km</b> (0.25 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: red; font-weight: bold;">ALTA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Principal punto de desembarque de Huachinango y Pez Vela (~7.5 km / 15 min hacia Marimar). Sujeto a cierres de Capitanía de Puerto.             </p>         </div>         </div>`)[0];
-                popup_078ff8ad5ec4b8d10848efae6770fe8c.setContent(html_4362281aee94673d89cc80c926e89ed0);
+                var html_212277ce5ddcb7348cf657d551cfa697 = $(`<div id="html_212277ce5ddcb7348cf657d551cfa697" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Muelle Pesquero San Pedrito / Centro (Manzanillo)             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Pesca Ribereña y Altura</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Manzanillo, Colima</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Huachinango del Pacífico / Pez Vela</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>15.0 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>7.25 km</b> (0.25 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: red; font-weight: bold;">ALTA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Principal punto de desembarque de Huachinango y Pez Vela (~7.5 km / 15 min hacia Marimar). Sujeto a cierres de Capitanía de Puerto.             </p>         </div>         </div>`)[0];
+                popup_2c90f4e29301ce0c018d3b8cbe616b18.setContent(html_212277ce5ddcb7348cf657d551cfa697);
             
         
 
-        marker_1fd1d7c76253834b6255749c3599aad4.bindPopup(popup_078ff8ad5ec4b8d10848efae6770fe8c)
+        marker_69fed33e7ee9073a9184b05a5180b037.bindPopup(popup_2c90f4e29301ce0c018d3b8cbe616b18)
         ;
 
         
     
     
-            marker_1fd1d7c76253834b6255749c3599aad4.bindTooltip(
+            marker_69fed33e7ee9073a9184b05a5180b037.bindTooltip(
                 `<div>
                      Muelle Pesquero San Pedrito / Centro (Manzanillo) (Pesca Ribereña y Altura)
                  </div>`,
@@ -591,7 +591,7 @@
         
     
                 {
-                    const element = marker_1fd1d7c76253834b6255749c3599aad4.getElement();
+                    const element = marker_69fed33e7ee9073a9184b05a5180b037.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -599,17 +599,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_1fd1d7c76253834b6255749c3599aad4.setIcon(icon_e69febb93d9254aa82482f03d98da2a9);
+                marker_69fed33e7ee9073a9184b05a5180b037.setIcon(icon_5bc06beb990ee46b27b068440de1a2f1);
             
     
-            var marker_76ca308d28c66ee3a4292c61b6c26f79 = L.marker(
+            var marker_4ba7b2cdbded3cbbb6451f66cc1e95f1 = L.marker(
                 [18.9667, -104.1667],
                 {
 }
-            ).addTo(feature_group_f59c4482c92bb2830aeff350f21d9a80);
+            ).addTo(feature_group_5fe8d239b61b3b202cb9b036213ae333);
         
     
-            var icon_154e2c24dc1c9aed09edf23511ebf460 = L.AwesomeMarkers.icon(
+            var icon_00125d2765c364efbd03c17f9f48347f = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
@@ -620,24 +620,24 @@
             );
         
     
-        var popup_3dfe7b87a3df01a1a666321de16269e8 = L.popup({
+        var popup_94ab5c7716f23aa179db2e12a6b81bd0 = L.popup({
   "maxWidth": 300,
 });
 
         
             
-                var html_190c6ac0a29c6f28f8076044c6261c93 = $(`<div id="html_190c6ac0a29c6f28f8076044c6261c93" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Cooperativa Pesquera de Cuyutlán (Armería)             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Pesca Ribereña y de Estero</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Armería, Colima</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Mojarra / Lisa / Robalo</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>4.0 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>23.95 km</b> (0.58 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: green; font-weight: bold;">MEDIA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Cooperativa artesanal de pesca ribereña y de estero en Cuyutlán (~34 km carreteros / 35 min hacia Marimar).             </p>         </div>         </div>`)[0];
-                popup_3dfe7b87a3df01a1a666321de16269e8.setContent(html_190c6ac0a29c6f28f8076044c6261c93);
+                var html_61aa453a05fc5e2744834a6aef57e683 = $(`<div id="html_61aa453a05fc5e2744834a6aef57e683" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Cooperativa Pesquera de Cuyutlán (Armería)             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Pesca Ribereña y de Estero</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Armería, Colima</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Mojarra / Lisa / Robalo</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>4.0 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>23.95 km</b> (0.58 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: green; font-weight: bold;">MEDIA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Cooperativa artesanal de pesca ribereña y de estero en Cuyutlán (~34 km carreteros / 35 min hacia Marimar).             </p>         </div>         </div>`)[0];
+                popup_94ab5c7716f23aa179db2e12a6b81bd0.setContent(html_61aa453a05fc5e2744834a6aef57e683);
             
         
 
-        marker_76ca308d28c66ee3a4292c61b6c26f79.bindPopup(popup_3dfe7b87a3df01a1a666321de16269e8)
+        marker_4ba7b2cdbded3cbbb6451f66cc1e95f1.bindPopup(popup_94ab5c7716f23aa179db2e12a6b81bd0)
         ;
 
         
     
     
-            marker_76ca308d28c66ee3a4292c61b6c26f79.bindTooltip(
+            marker_4ba7b2cdbded3cbbb6451f66cc1e95f1.bindTooltip(
                 `<div>
                      Cooperativa Pesquera de Cuyutlán (Armería) (Pesca Ribereña y de Estero)
                  </div>`,
@@ -648,7 +648,7 @@
         
     
                 {
-                    const element = marker_76ca308d28c66ee3a4292c61b6c26f79.getElement();
+                    const element = marker_4ba7b2cdbded3cbbb6451f66cc1e95f1.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -656,17 +656,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_76ca308d28c66ee3a4292c61b6c26f79.setIcon(icon_154e2c24dc1c9aed09edf23511ebf460);
+                marker_4ba7b2cdbded3cbbb6451f66cc1e95f1.setIcon(icon_00125d2765c364efbd03c17f9f48347f);
             
     
-            var marker_740876d8571a1649421f11a4ba350ea9 = L.marker(
+            var marker_674994190d7d4a1b58f1843d95ba8982 = L.marker(
                 [18.92, -103.88],
                 {
 }
-            ).addTo(feature_group_f59c4482c92bb2830aeff350f21d9a80);
+            ).addTo(feature_group_5fe8d239b61b3b202cb9b036213ae333);
         
     
-            var icon_cbef0146b5edfafb33ad03f4f832581a = L.AwesomeMarkers.icon(
+            var icon_8beb39ac41156da4480e8ba53ff9f95d = L.AwesomeMarkers.icon(
                 {
   "markerColor": "green",
   "iconColor": "white",
@@ -677,24 +677,24 @@
             );
         
     
-        var popup_8ba1211b4d169c893a8d12ddeb9b68af = L.popup({
+        var popup_80b3e0cf87b8ba845e4db046c969f313 = L.popup({
   "maxWidth": 300,
 });
 
         
             
-                var html_b18f9bb11e3c5eed5134793ab7f04fc0 = $(`<div id="html_b18f9bb11e3c5eed5134793ab7f04fc0" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Granjas Acuícolas de Armería / Tecomán             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Acuicultura Continental Estable</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Armería / Tecomán, Colima</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Mojarra Tilapia Fresca</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>25.0 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>52.19 km</b> (0.85 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: green; font-weight: bold;">BAJA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Producción continental estable de Mojarra (~45–55 km / 45–55 min hacia Marimar), independiente del oleaje marítimo.             </p>         </div>         </div>`)[0];
-                popup_8ba1211b4d169c893a8d12ddeb9b68af.setContent(html_b18f9bb11e3c5eed5134793ab7f04fc0);
+                var html_986a7f9f96e1bf8982cdf094bc475d4d = $(`<div id="html_986a7f9f96e1bf8982cdf094bc475d4d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Granjas Acuícolas de Armería / Tecomán             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Acuicultura Continental Estable</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Armería / Tecomán, Colima</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Mojarra Tilapia Fresca</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>25.0 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>52.19 km</b> (0.85 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: green; font-weight: bold;">BAJA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Producción continental estable de Mojarra (~45–55 km / 45–55 min hacia Marimar), independiente del oleaje marítimo.             </p>         </div>         </div>`)[0];
+                popup_80b3e0cf87b8ba845e4db046c969f313.setContent(html_986a7f9f96e1bf8982cdf094bc475d4d);
             
         
 
-        marker_740876d8571a1649421f11a4ba350ea9.bindPopup(popup_8ba1211b4d169c893a8d12ddeb9b68af)
+        marker_674994190d7d4a1b58f1843d95ba8982.bindPopup(popup_80b3e0cf87b8ba845e4db046c969f313)
         ;
 
         
     
     
-            marker_740876d8571a1649421f11a4ba350ea9.bindTooltip(
+            marker_674994190d7d4a1b58f1843d95ba8982.bindTooltip(
                 `<div>
                      Granjas Acuícolas de Armería / Tecomán (Acuicultura Continental Estable)
                  </div>`,
@@ -705,7 +705,7 @@
         
     
                 {
-                    const element = marker_740876d8571a1649421f11a4ba350ea9.getElement();
+                    const element = marker_674994190d7d4a1b58f1843d95ba8982.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -713,17 +713,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_740876d8571a1649421f11a4ba350ea9.setIcon(icon_cbef0146b5edfafb33ad03f4f832581a);
+                marker_674994190d7d4a1b58f1843d95ba8982.setIcon(icon_8beb39ac41156da4480e8ba53ff9f95d);
             
     
-            var marker_b8b46ee798b0c52419364c218a14f595 = L.marker(
+            var marker_b0bd6854a69f21274520b104b8629092 = L.marker(
                 [20.7233, -103.385],
                 {
 }
-            ).addTo(feature_group_f59c4482c92bb2830aeff350f21d9a80);
+            ).addTo(feature_group_5fe8d239b61b3b202cb9b036213ae333);
         
     
-            var icon_3224ecb4693ccb7c4fca55140fe89478 = L.AwesomeMarkers.icon(
+            var icon_1eb10c7649dbee1b32acdc3985bccb0b = L.AwesomeMarkers.icon(
                 {
   "markerColor": "purple",
   "iconColor": "white",
@@ -734,24 +734,24 @@
             );
         
     
-        var popup_1ed2d4be1158a305abc9de42bef30cec = L.popup({
+        var popup_98a4701a0548417a44b9ffbca9495bdd = L.popup({
   "maxWidth": 300,
 });
 
         
             
-                var html_fbbee4d71fb487afeaa0d68b0c67955e = $(`<div id="html_fbbee4d71fb487afeaa0d68b0c67955e" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Mercado del Mar de Zapopan (Jalisco)             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Central Mayorista Regional (SNIIM)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Zapopan, Jalisco</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Mojarra / Huachinango / Mariscos Nacionales</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>180.0 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>204.29 km</b> (3.8 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: green; font-weight: bold;">BAJA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Nodo mayorista regional de referencia de precios diarios SNIIM (~295 km carreteros / 3.8 hrs hacia Manzanillo).             </p>         </div>         </div>`)[0];
-                popup_1ed2d4be1158a305abc9de42bef30cec.setContent(html_fbbee4d71fb487afeaa0d68b0c67955e);
+                var html_625f436c80de0ee0323309883e3389c2 = $(`<div id="html_625f436c80de0ee0323309883e3389c2" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial, sans-serif; font-size: 12px; width: 260px;">             <h4 style="margin: 0 0 6px 0; color: #1a365d; border-bottom: 2px solid #3182ce; padding-bottom: 4px;">                 Mercado del Mar de Zapopan (Jalisco)             </h4>             <table style="width: 100%; border-collapse: collapse;">                 <tr><td style="font-weight: bold; padding: 2px 0;">Tipo:</td><td>Central Mayorista Regional (SNIIM)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Municipio:</td><td>Zapopan, Jalisco</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Especies:</td><td>Mojarra / Huachinango / Mariscos Nacionales</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Capacidad Frío:</td><td>180.0 ton</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Distancia Matriz:</td><td><b>204.29 km</b> (3.8 hrs)</td></tr>                 <tr><td style="font-weight: bold; padding: 2px 0;">Vulnerabilidad:</td><td><span style="color: green; font-weight: bold;">BAJA</span></td></tr>             </table>             <p style="margin: 6px 0 0 0; font-size: 11px; color: #4a5568; line-height: 1.3;">                 Nodo mayorista regional de referencia de precios diarios SNIIM (~295 km carreteros / 3.8 hrs hacia Manzanillo).             </p>         </div>         </div>`)[0];
+                popup_98a4701a0548417a44b9ffbca9495bdd.setContent(html_625f436c80de0ee0323309883e3389c2);
             
         
 
-        marker_b8b46ee798b0c52419364c218a14f595.bindPopup(popup_1ed2d4be1158a305abc9de42bef30cec)
+        marker_b0bd6854a69f21274520b104b8629092.bindPopup(popup_98a4701a0548417a44b9ffbca9495bdd)
         ;
 
         
     
     
-            marker_b8b46ee798b0c52419364c218a14f595.bindTooltip(
+            marker_b0bd6854a69f21274520b104b8629092.bindTooltip(
                 `<div>
                      Mercado del Mar de Zapopan (Jalisco) (Central Mayorista Regional (SNIIM))
                  </div>`,
@@ -762,7 +762,7 @@
         
     
                 {
-                    const element = marker_b8b46ee798b0c52419364c218a14f595.getElement();
+                    const element = marker_b0bd6854a69f21274520b104b8629092.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -770,40 +770,40 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_b8b46ee798b0c52419364c218a14f595.setIcon(icon_3224ecb4693ccb7c4fca55140fe89478);
+                marker_b0bd6854a69f21274520b104b8629092.setIcon(icon_1eb10c7649dbee1b32acdc3985bccb0b);
             
     
-            feature_group_f59c4482c92bb2830aeff350f21d9a80.addTo(map_099d0db2511736062578ddf937b86ba1);
+            feature_group_5fe8d239b61b3b202cb9b036213ae333.addTo(map_b3dd4c0dff599735a6c03afe055f4a2c);
         
     
-            var layer_control_05e64c40327ccae1c5afff688f68bdff_layers = {
+            var layer_control_26d9df3dfc4d27b70c3916b04951c50b_layers = {
                 base_layers : {
-                    "openstreetmap" : tile_layer_28cab287759073e908cb13706f8fc46f,
+                    "openstreetmap" : tile_layer_38aa513aea406badb718f3a78e3c42b0,
                 },
                 overlays :  {
-                    "Zona de Alerta Meteorol\u00f3gica y Mar de Fondo (SEMAR)" : geo_json_97b2fa04f300aacc22f7fa25fba2f912,
-                    "Corredores Log\u00edsticos de Abasto" : feature_group_606025a277b93cd89ae79010da382f93,
-                    "Nodos Pesqueros, Acu\u00edcolas y Comerciales" : feature_group_f59c4482c92bb2830aeff350f21d9a80,
+                    "Zona de Alerta Meteorol\u00f3gica y Mar de Fondo (SEMAR)" : geo_json_de0091ab60e92da2587848e86ae3672f,
+                    "Corredores Log\u00edsticos de Abasto" : feature_group_e60edc54e462e02c630073d1f7ed37f8,
+                    "Nodos Pesqueros, Acu\u00edcolas y Comerciales" : feature_group_5fe8d239b61b3b202cb9b036213ae333,
                 },
             };
-            let layer_control_05e64c40327ccae1c5afff688f68bdff = L.control.layers(
-                layer_control_05e64c40327ccae1c5afff688f68bdff_layers.base_layers,
-                layer_control_05e64c40327ccae1c5afff688f68bdff_layers.overlays,
+            let layer_control_26d9df3dfc4d27b70c3916b04951c50b = L.control.layers(
+                layer_control_26d9df3dfc4d27b70c3916b04951c50b_layers.base_layers,
+                layer_control_26d9df3dfc4d27b70c3916b04951c50b_layers.overlays,
                 {
   "position": "topright",
   "collapsed": true,
   "autoZIndex": true,
 }
-            ).addTo(map_099d0db2511736062578ddf937b86ba1);
+            ).addTo(map_b3dd4c0dff599735a6c03afe055f4a2c);
 
         
     
-            var tile_layer_642c359b7ffd01654d770dfbdc0127ae = L.tileLayer(
+            var tile_layer_54af083c60ea34b27d2b40b25dec9c85 = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
             );
-            var mini_map_c31532cb4a17ec7334a658eed3a6e7d2 = new L.Control.MiniMap(
-                tile_layer_642c359b7ffd01654d770dfbdc0127ae,
+            var mini_map_b02f7488b2db589654bb49491d549d09 = new L.Control.MiniMap(
+                tile_layer_54af083c60ea34b27d2b40b25dec9c85,
                 {
   "position": "bottomright",
   "width": 150,
@@ -818,7 +818,7 @@
   "minimized": false,
 }
             );
-            map_099d0db2511736062578ddf937b86ba1.addControl(mini_map_c31532cb4a17ec7334a658eed3a6e7d2);
+            map_b3dd4c0dff599735a6c03afe055f4a2c.addControl(mini_map_b02f7488b2db589654bb49491d549d09);
         
 </script>
 </html>

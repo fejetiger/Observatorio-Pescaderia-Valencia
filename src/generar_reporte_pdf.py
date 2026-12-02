@@ -251,7 +251,7 @@ def generar_pdf():
     # --- SECCIÓN 5: RELATORÍA FINAL DE APRENDIZAJE ---
     story.append(Paragraph("5. Relatoría Final de Aprendizaje (E0 a E4)", st["H1"]))
     story.append(Paragraph(
-        "El desarrollo incremental bajo PSP permitió evolucionar desde la entrevista de campo con Don Aurelio Valencia (E0) "
+        "El desarrollo incremental bajo PSP permitió evolucionar desde la entrevista de campo con Angel Montes Valencia (E0) "
         "hasta un pipeline optimizado, auditable y publicado (E3–E4). Se resolvieron más de 15 defectos documentados en "
         "<i>calidad/defectos-felipe.csv</i>, destacando:",
         st["Body"]

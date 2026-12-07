@@ -2,17 +2,17 @@
     "pipeline_name": "observatorio_valencia_lineage_graph",
     "version": "2.0.0",
     "entrega": "E2 - Fuente Especializada, Ética y Linaje de Datos",
-    "timestamp_utc": "2026-12-02T21:25:34Z",
+    "timestamp_utc": "2026-12-07T18:46:26Z",
     "entorno_ejecucion": {
         "plataforma": "GitHub Actions / Local Data Lab",
-        "python_version": "3.14.7",
+        "python_version": "3.11.18",
         "arquitectura": "Medallion (Bronce -> Cuarentena/Plata -> Oro)"
     },
     "datasets": {
         "capa_bronce": {
             "ruta": "data/bronce/precios_clima_historico_36p.csv",
             "tipo": "Raw Inmutable",
-            "sha256": "043fe1de4e3685ab8ef91db4cad46bd3ef5fe0d00bfb2532d6d3b5a593910c40",
+            "sha256": "5316aa71b6dba31e0b8a7ee66bca8151ceeb48d3be8d055d80ce1b699faa83f4",
             "total_filas": 108,
             "fuentes_proveedoras": [
                 "SNIIM (Secretaría de Economía)",
@@ -28,7 +28,7 @@
         "capa_plata": {
             "ruta": "data/plata/datos_limpios.csv",
             "tipo": "Curated / Clean",
-            "sha256": "4f1a8985e56fce171edd0930ef0f3d8e74be0cb5b6c039d5e5c28011f7e056e1",
+            "sha256": "ad825f877556e06410412368d57aa57378334d5be7bd801af9c886cad121616e",
             "total_filas": 108,
             "transformaciones": [
                 "Normalización ISO 8601 YYYY-MM-DD",

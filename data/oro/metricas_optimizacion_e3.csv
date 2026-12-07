@@ -1,6 +1,6 @@
 modulo,tecnica_optimizacion,tiempo_antes_s,tiempo_despues_s,mejora_tiempo_pct,ram_pico_antes_kb,ram_pico_despues_kb,reduccion_ram_pct,registros_procesados,fallos_antes,fallos_despues,estado_validacion,timestamp_benchmark_utc
-src/extractor_bronce.py,Estructuración directa sin copias intermedias,0.0804,0.0691,14.05,650.01,406.35,37.49,108,0,0,APROBADO,2026-11-30T22:20:24Z
-src/pipeline_plata_oro.py,Vectorización Pandera/NumPy (sin iterrows/apply) + downcasting float32/int16,1.2099,1.2079,0.17,2445.61,847.53,65.34,111,3,0,CUARENTENA_Y_PANDERA_OK,2026-11-30T22:20:24Z
-src/fuente_geoespacial.py,Haversine vectorizado NumPy + liberación explícita buffers Matplotlib,0.0681,0.0902,-32.45,5.77,15.52,-168.98,7,0,0,WGS84_Y_MAPAS_OK,2026-11-30T22:20:24Z
-src/linaje_e2.py,Índices iloc O(1) con groupby().indices + itertuples(),0.8502,0.6437,24.29,322.75,311.25,3.56,27,0,0,SHA256_100PCT_OK,2026-11-30T22:20:24Z
-TOTAL_PIPELINE_E3,Pipeline Medallion Completo Optimizado (E0+E1+E2+E3),2.2086,2.0109,8.95,2445.61,847.53,65.34,111,3,0,PIPELINE_E3_CERTIFICADO,2026-11-30T22:20:24Z
+src/extractor_bronce.py,Estructuración directa sin copias intermedias,0.0804,0.0126,84.33,650.01,269.26,58.58,108,0,0,APROBADO,2026-12-07T18:46:26Z
+src/pipeline_plata_oro.py,Vectorización Pandera/NumPy (sin iterrows/apply) + downcasting float32/int16,0.2179,0.2111,3.12,2099.62,827.18,60.6,111,3,0,CUARENTENA_Y_PANDERA_OK,2026-12-07T18:46:26Z
+src/fuente_geoespacial.py,Haversine vectorizado NumPy + liberación explícita buffers Matplotlib,0.0116,0.017,-46.55,4.68,14.23,-204.06,7,0,0,WGS84_Y_MAPAS_OK,2026-12-07T18:46:26Z
+src/linaje_e2.py,Índices iloc O(1) con groupby().indices + itertuples(),0.1109,0.0926,16.5,367.47,317.97,13.47,27,0,0,SHA256_100PCT_OK,2026-12-07T18:46:26Z
+TOTAL_PIPELINE_E3,Pipeline Medallion Completo Optimizado (E0+E1+E2+E3),0.4208,0.3333,20.79,2099.62,827.18,60.6,111,3,0,PIPELINE_E3_CERTIFICADO,2026-12-07T18:46:26Z

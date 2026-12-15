@@ -2,7 +2,7 @@
     "pipeline_name": "observatorio_valencia_lineage_graph",
     "version": "2.0.0",
     "entrega": "E2 - Fuente Especializada, Ética y Linaje de Datos",
-    "timestamp_utc": "2026-12-07T18:46:26Z",
+    "timestamp_utc": "2026-12-15T00:57:20Z",
     "entorno_ejecucion": {
         "plataforma": "GitHub Actions / Local Data Lab",
         "python_version": "3.11.18",
@@ -12,7 +12,7 @@
         "capa_bronce": {
             "ruta": "data/bronce/precios_clima_historico_36p.csv",
             "tipo": "Raw Inmutable",
-            "sha256": "5316aa71b6dba31e0b8a7ee66bca8151ceeb48d3be8d055d80ce1b699faa83f4",
+            "sha256": "b765f4cdac0f270c3c06c94d49869aa8f38ffe014aa358214ee2a6674de8a3c6",
             "total_filas": 108,
             "fuentes_proveedoras": [
                 "SNIIM (Secretaría de Economía)",
@@ -28,7 +28,7 @@
         "capa_plata": {
             "ruta": "data/plata/datos_limpios.csv",
             "tipo": "Curated / Clean",
-            "sha256": "ad825f877556e06410412368d57aa57378334d5be7bd801af9c886cad121616e",
+            "sha256": "1d1f112bd2515b422d4d17286657fc8160338b7798fe54a3c713008ad6349dc6",
             "total_filas": 108,
             "transformaciones": [
                 "Normalización ISO 8601 YYYY-MM-DD",
